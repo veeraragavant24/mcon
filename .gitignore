@@ -47,3 +47,5 @@ MCON.Api/wwwroot/uploads/
 .bolt/
 # Runtime uploaded files
 MCON.Api/wwwroot/uploads/
+.vercel
+.env*
