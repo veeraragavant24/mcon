@@ -1,0 +1,49 @@
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.env
+# ASP.NET Core
+**/bin/
+**/obj/
+**/appsettings.Development.json
+**/secrets.json
+
+# Environment and credentials
+.env.*
+!.env.example
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Local uploads and database files
+*.mdf
+*.ldf
+# Large video files
+public/hero/madha-video.mp4
+MCON.Api/wwwroot/uploads/
+
+# Private workspace
+.bolt/
+# Runtime uploaded files
+MCON.Api/wwwroot/uploads/
