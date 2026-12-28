@@ -98,21 +98,28 @@ export default function Faculty() {
           HERO SECTION
       ============================== */}
 
-      <section className="bg-[#071A36] pt-20">
-  <div className="container-x mx-auto px-5 py-16 sm:py-20 lg:px-10">
-    <div className="max-w-4xl">
-      <p className="mb-4 text-xs font-semibold uppercase tracking-[0.22em] text-blue-300">
+     
+<section className="bg-[#063DAC] pt-20">
+  <div className="container-x mx-auto px-5 py-14 sm:py-16 lg:px-10">
+    <div className="max-w-3xl">
+      <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#D6B568]">
         Madha College of Nursing
       </p>
 
-      <h1 className="font-serif text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl">
-        Our Faculty
+      <h1 className="font-serif text-4xl font-bold text-white sm:text-5xl">
+        Meet Our Faculty
       </h1>
+
+      <p className="mt-4 max-w-2xl text-sm leading-7 text-blue-100/75 sm:text-base">
+        Experienced educators and dedicated professionals inspiring
+        excellence in nursing education and compassionate patient care.
+      </p>
 
       <div className="mt-6 h-1 w-16 rounded-full bg-[#D6B568]" />
     </div>
   </div>
 </section>
+
 
       {/* ==============================
           FACULTY DIRECTORY
