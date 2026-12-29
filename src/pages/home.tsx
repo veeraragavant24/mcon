@@ -113,7 +113,7 @@ function Introduction() {
             <div className="absolute bottom-0 right-0 z-20 rounded-2xl border border-gold/30 bg-navy px-6 py-4 shadow-cardHover transition-transform duration-500 hover:-translate-y-2 sm:px-7 sm:py-5">
 
               <p className="font-display text-3xl font-semibold text-gold sm:text-4xl">
-                <CountUp target={28} suffix="+" />
+                <CountUp target={25} suffix="+" />
               </p>
 
               <p className="mt-1 whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.16em] text-lavender/80 sm:text-xs sm:tracking-widest">

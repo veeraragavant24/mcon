@@ -8,7 +8,7 @@ import Home from "./pages/home";
 import About from "./pages/About";
 import Courses from "./pages/Academics";
 import Departments from "./pages/Department";
-import Faculty from "./pages/Faculty";
+
 import Footer from "./components/Footer";
 import BackToTop from "./components/BackToTop";
 import Management from "./pages/management";
@@ -116,7 +116,7 @@ export default function App() {
 {currentPage === "about" && <About navigate={navigate} />}
 {currentPage === "courses" && <Courses navigate={navigate} />}
 {currentPage === "departments" && <Departments navigate={navigate} />}
-{currentPage === "faculty" && <Faculty />}
+
 {currentPage === "facilities" && <Facilities />}
 {currentPage === "management" && <Management />}
 {currentPage === "principal" && <Principal navigate={navigate} />}

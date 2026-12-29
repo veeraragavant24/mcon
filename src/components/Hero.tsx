@@ -3,12 +3,12 @@ import { useEffect, useState } from 'react';
 
 import { college } from '@/lib/content';
 import {
-  Bell,
   Phone,
   Mail,
   Youtube,
   Instagram,
   FileEdit,
+  MapPin,
   ChevronLeft,
   ChevronRight,
 } from 'lucide-react';
@@ -214,37 +214,43 @@ export default function Hero() {
 
 
       {/* FLOATING QUICK ACTIONS */}
-      <FloatingActions
-        actions={[
-          {
-            label: 'Apply Now',
-            href: '#admissions',
-            icon: <FileEdit className="h-5 w-5" strokeWidth={1.8} />,
-          },
-          {
-            label: 'Call',
-            href: college.phoneHref,
-            icon: <Phone className="h-5 w-5" strokeWidth={1.8} />,
-          },
-          {
-            label: 'Email',
-            href: college.emailHref,
-            icon: <Mail className="h-5 w-5" strokeWidth={1.8} />,
-          },
-          {
-            label: 'YouTube',
-            href: 'https://www.youtube.com/results?search_query=madha+college+of+nursing',
-            external: true,
-            icon: <Youtube className="h-5 w-5" strokeWidth={1.8} />,
-          },
-          {
-            label: 'Instagram',
-            href: 'https://www.instagram.com/explore/search/keyword/?q=madha%20college%20of%20nursing',
-            external: true,
-            icon: <Instagram className="h-5 w-5" strokeWidth={1.8} />,
-          },
-        ]}
-      />
+<FloatingActions
+  actions={[
+    {
+      label: 'Apply Now',
+      href: '#admissions',
+      icon: <FileEdit className="h-5 w-5" strokeWidth={1.8} />,
+    },
+    {
+      label: 'Call',
+      href: college.phoneHref,
+      icon: <Phone className="h-5 w-5" strokeWidth={1.8} />,
+    },
+    {
+      label: 'Email',
+      href: college.emailHref,
+      icon: <Mail className="h-5 w-5" strokeWidth={1.8} />,
+    },
+    {
+      label: 'Location',
+      href: 'https://www.google.com/maps/search/?api=1&query=Madha+College+of+Nursing+Kundrathur+Chennai',
+      external: true,
+      icon: <MapPin className="h-5 w-5" strokeWidth={1.8} />,
+    },
+    {
+      label: 'YouTube',
+      href: 'https://www.youtube.com/results?search_query=madha+college+of+nursing',
+      external: true,
+      icon: <Youtube className="h-5 w-5" strokeWidth={1.8} />,
+    },
+    {
+      label: 'Instagram',
+      href: 'https://www.instagram.com/explore/search/keyword/?q=madha%20college%20of%20nursing',
+      external: true,
+      icon: <Instagram className="h-5 w-5" strokeWidth={1.8} />,
+    },
+  ]}
+/>
     </section>
   );
 }
