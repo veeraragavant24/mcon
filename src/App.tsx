@@ -16,6 +16,7 @@ import Principal from "./pages/Principal";
 import AdmissionPopup from "./components/AdmissionPopup";
 import AdminLogin from "./pages/AdminLogin";
 import AdminNewsEvents from "./pages/AdminNewsEvents";
+import Facilities from "./pages/Facilities";
 
 export type Page =
   | "home"
@@ -23,6 +24,7 @@ export type Page =
   | "courses"
   | "departments"
   | "faculty"
+  | "facilities"
   | "gallery"
   | "contact"
   | "management"
@@ -110,16 +112,16 @@ export default function App() {
         navigate={navigate}
         onApplyNow={() => setAdmissionOpen(true)}
       />
-
-      {currentPage === "home" && <Home navigate={navigate} />}
-      {currentPage === "about" && <About navigate={navigate} />}
-      {currentPage === "courses" && <Courses navigate={navigate} />}
-      {currentPage === "departments" && <Departments navigate={navigate} />}
-      {currentPage === "faculty" && <Faculty />}
-      {currentPage === "management" && <Management />}
-      {currentPage === "principal" && <Principal navigate={navigate} />}
-      {currentPage === "gallery" && <Gallery navigate={navigate} />}
-      {currentPage === "contact" && <Contact navigate={navigate} />}
+{currentPage === "home" && <Home navigate={navigate} />}
+{currentPage === "about" && <About navigate={navigate} />}
+{currentPage === "courses" && <Courses navigate={navigate} />}
+{currentPage === "departments" && <Departments navigate={navigate} />}
+{currentPage === "faculty" && <Faculty />}
+{currentPage === "facilities" && <Facilities />}
+{currentPage === "management" && <Management />}
+{currentPage === "principal" && <Principal navigate={navigate} />}
+{currentPage === "gallery" && <Gallery navigate={navigate} />}
+{currentPage === "contact" && <Contact navigate={navigate} />}
 
       <AdmissionPopup
         isOpen={admissionOpen}

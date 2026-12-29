@@ -92,7 +92,7 @@ export default function AdmissionPopup({
       setSubmitting(true);
 
       const response = await fetch(
-        "http://localhost:5001/api/admission-enquiry",
+        "http://localhost:5266/api/admission-enquiry",
         {
           method: "POST",
           headers: {

@@ -24,19 +24,14 @@ const OBG = 'Obstetrics abd gynecological nsg'
 const CARE = 'caring for patients'
 
 const IMAGES: GalleryImage[] = [
-  ...set('Events', 'Lamplighting Ceremony', 'Lamplighting Cermonoy', range(1, 11), n => `/gallery/lamplight2026/lamp-${n}.webp`),
-  ...set('Events', 'Pongal Celebration -2025', 'Pongal Cermonoy', range(1, 10), n => `/gallery/pongal-2025/${n}.webp`),
-  ...set('Events', 'Pongal Celebration-2026', 'Pongal Cermonoy', range(1, 7), n => `/gallery/pongal-2026/pongal${n}.JPG`),
+  ...set('Events', 'Lamplighting Ceremony', 'Lamplighting Ceremony', range(1, 11), n => `/gallery/lamplight2026/lamp-${n}.webp`),
+  ...set('Events', 'Pongal Celebration-2025', 'Pongal Celebration', range(1, 10), n => `/gallery/pongal-2025/${n}.webp`),
+  ...set('Events', 'Pongal Celebration-2026', 'Pongal Celebration', range(1, 7), n => `/gallery/pongal-2026/pongal${n}.JPG`),
   ...set('Events', 'Christmas Celebration', 'Christmas Celebration', range(1, 23), n => `/gallery/Xmas 25/${n}.webp`),
-...set(
-  'Events',
-  'Independence Day',
-  'Independence Day',
-  [1, 3, 4, 5, 6, 7],
-  (n) => `/gallery/Independence-Day/${n}.webp`
-),  ...set('Students', 'yogo ', 'yogo', ['1.jpeg', '2.jpg', '3.jpg', '4.jpg', '5.jpeg'], n => `/gallery/yogo day/yogo${n}`),
-  ...set('Events', 'Onam celebration-2026', 'Onam celebration', range(1, 10), n => `/gallery/onam/onam2 (${n}).JPG`),
-  ...set('Students', 'study ', 'study', range(1, 5), n => `/gallery/students/student1 (${n}).png`),
+  ...set('Events', 'Independence Day', 'Independence Day', [1, 3, 4, 5, 6, 7], n => `/gallery/Independence-Day/${n}.webp`),
+  ...set('Students', 'Yoga', 'Yoga', ['1.jpeg', '2.jpg', '3.jpg', '4.jpg', '5.jpeg'], n => `/gallery/yogo day/yogo${n}`),
+  ...set('Events', 'Onam Celebration-2026', 'Onam Celebration', range(1, 10), n => `/gallery/onam/onam2 (${n}).JPG`),
+  ...set('Students', 'Study', 'Students studying', range(1, 5), n => `/gallery/students/student1 (${n}).png`),
   ...set('Events', 'Graduation Day-2026', 'Graduation Day', range(1, 7), n => `/gallery/graduation-2026/${n}.webp`),
   ...set('Events', 'Graduation Day-2026', 'Graduation Day', range(1, 5), n => `/gallery/Graduation/image${n}.JPG`),
   clinical(CHILD, 1, 'during clinical training'),
@@ -58,32 +53,35 @@ const IMAGES: GalleryImage[] = [
 
 /* ---------- Styles ---------- */
 const styles = `
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500;600;700&display=swap');
+.gallery-page,.gallery-viewer{font-family:'Jost',system-ui,sans-serif}
 .gallery-page{width:100%;min-height:100vh;background:#fff;overflow-x:hidden;color:#0D2B59;--blue:#0E53D7;--navy:#0D2B59;--gold:#D6B568}
-.gallery-page button{font-family:inherit}
+.gallery-page button,.gallery-viewer button{font-family:inherit}
+.gallery-page h1,.gallery-page h2,.gallery-page h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600}
 .gallery-banner{position:relative;overflow:hidden;padding:80px 30px 60px;text-align:center;background:linear-gradient(135deg,#063DAC,#0D4CC0 50%,#172554)}
 .gallery-banner::before,.gallery-banner::after{content:'';position:absolute;border-radius:50%}
 .gallery-banner::before{width:180px;height:180px;border:1px solid rgba(214,181,104,.4);top:70px;left:-90px}
 .gallery-banner::after{width:240px;height:240px;border:1px solid rgba(255,255,255,.16);bottom:-130px;right:-90px}
-.gallery-hero-content{position:relative;z-index:2;max-width:900px;margin:0 auto}
-.gallery-eyebrow{display:inline-flex;align-items:center;gap:10px;color:#F0DDAA;font-size:12px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;margin-bottom:22px}
+.gallery-hero-content{position:relative;z-index:2;max-width:900px;margin:0 auto;padding-top:60px}
+.gallery-eyebrow{display:inline-flex;align-items:center;gap:10px;color:#F0DDAA;font-size:13px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;margin-bottom:22px}
 .gallery-eyebrow::before,.gallery-eyebrow::after{content:'';width:28px;height:1px;background:var(--gold)}
-.gallery-banner h1{font-size:clamp(42px,6vw,82px);font-weight:800;color:#fff;line-height:1.08;letter-spacing:-.045em;margin:0}
+.gallery-banner h1{font-size:clamp(36px,4.5vw,60px);color:#fff;line-height:1.08;margin:0}
 .gallery-banner h1 span{color:var(--gold)}
 .gallery-banner p{max-width:620px;margin:24px auto 0;color:#E2E8F0;font-size:17px;line-height:1.8}
 .gallery-hero-line{width:65px;height:3px;background:var(--gold);border-radius:10px;margin:28px auto 0}
 .gallery-category-section{background:#fff;padding:10px 30px 45px}
 .gallery-category-inner{max-width:1250px;margin:0 auto;display:flex;justify-content:center;flex-wrap:wrap;gap:11px}
-.gallery-filter-btn{padding:11px 23px;border-radius:30px;border:1px solid #E2E8F0;background:#fff;color:#64748B;font-size:13px;font-weight:700;cursor:pointer;transition:all .3s}
+.gallery-filter-btn{padding:11px 23px;border-radius:30px;border:1px solid #E2E8F0;background:#fff;color:#64748B;font-size:14px;font-weight:500;cursor:pointer;transition:all .3s}
 .gallery-filter-btn:hover{color:var(--blue);border-color:var(--blue);transform:translateY(-2px)}
 .gallery-filter-btn.active{color:#fff;background:var(--blue);border-color:var(--blue);box-shadow:0 7px 18px rgba(14,83,215,.2)}
 .album-collection,.album-photo-section{background:#F8FAFE;padding:40px 35px 100px}
 .album-photo-section{min-height:500px;padding-top:55px;scroll-margin-top:30px}
 .album-collection-inner,.album-photo-inner{max-width:1400px;margin:0 auto}
 .album-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:38px}
-.album-heading-label,.album-open-heading span{display:block;color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;margin-bottom:10px}
-.album-heading h2{font-size:clamp(27px,3vw,38px);color:var(--navy);font-weight:800;margin:0}
-.album-heading p,.album-open-heading p{color:#8491A5;font-size:14px;margin:10px 0 0}
-.album-total{color:var(--blue);font-size:13px;font-weight:800;white-space:nowrap}
+.album-heading-label,.album-open-heading span{display:block;color:var(--gold);font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;margin-bottom:10px}
+.album-heading h2{font-size:clamp(34px,3.6vw,46px);color:var(--navy);margin:0}
+.album-heading p,.album-open-heading p{color:#8491A5;font-size:15px;margin:10px 0 0}
+.album-total{color:var(--blue);font-size:13px;font-weight:600;white-space:nowrap}
 .album-editorial-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:start}
 .album-card{grid-column:span 4;min-width:0;background:#fff;border:1px solid transparent;border-radius:5px;overflow:hidden;cursor:pointer;padding:0;text-align:left;box-shadow:0 8px 30px rgba(13,43,89,.07);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .4s,border-color .3s}
 .album-card:nth-child(5n+1){grid-column:span 5}
@@ -94,24 +92,24 @@ const styles = `
 .album-card-image img,.album-photo-item img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .5s}
 .album-card:hover img,.album-photo-item:hover img{transform:scale(1.06)}
 .album-card-image::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(7,26,54,.42),transparent 55%);pointer-events:none}
-.album-photo-count{position:absolute;z-index:2;bottom:17px;right:17px;padding:8px 13px;border-radius:30px;background:rgba(255,255,255,.94);color:var(--navy);font-size:11px;font-weight:800}
+.album-photo-count{position:absolute;z-index:2;bottom:17px;right:17px;padding:8px 13px;border-radius:30px;background:rgba(255,255,255,.94);color:var(--navy);font-size:11px;font-weight:600}
 .album-card-info{display:block;position:relative;padding:20px 21px 22px}
 .album-card-info::before{content:'';position:absolute;left:21px;top:0;width:38px;height:3px;background:var(--gold)}
-.album-card-category{display:block;color:var(--blue);font-size:10px;font-weight:800;letter-spacing:.17em;text-transform:uppercase;margin-bottom:9px}
-.album-card-title{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--navy);font-size:19px;font-weight:800}
-.album-card-arrow{flex-shrink:0;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#F0F5FF;color:var(--blue);transition:all .3s}
+.album-card-category{display:block;color:var(--blue);font-size:11px;font-weight:600;letter-spacing:.17em;text-transform:uppercase;margin-bottom:9px}
+.album-card-title{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--navy);font-family:'Cormorant Garamond',Georgia,serif;font-size:25px;font-weight:600}
+.album-card-arrow{flex-shrink:0;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#F0F5FF;color:var(--blue);font-family:'Jost',system-ui,sans-serif;font-size:18px;transition:all .3s}
 .album-card:hover .album-card-arrow{color:#fff;background:var(--blue);transform:translateX(4px)}
-.album-back-btn{background:#fff;color:var(--blue);border:1px solid #DCE6F5;border-radius:30px;padding:11px 20px;font-size:13px;font-weight:800;cursor:pointer;transition:all .3s;margin-bottom:35px}
+.album-back-btn{background:#fff;color:var(--blue);border:1px solid #DCE6F5;border-radius:30px;padding:11px 20px;font-size:14px;font-weight:600;cursor:pointer;transition:all .3s;margin-bottom:35px}
 .album-back-btn:hover{background:var(--blue);color:#fff;transform:translateX(-4px)}
 .album-open-heading{margin-bottom:35px}
-.album-open-heading h2{color:var(--navy);font-size:clamp(30px,4vw,46px);font-weight:800;margin:12px 0 8px}
+.album-open-heading h2{color:var(--navy);font-size:clamp(38px,4.6vw,56px);margin:12px 0 8px}
 .album-photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .album-photo-item{position:relative;height:300px;overflow:hidden;border-radius:8px;background:#E5EAF2;cursor:pointer}
 .album-photo-item:nth-child(3n+1){height:340px}
 .album-photo-item:nth-child(3n+2){height:270px}
 .album-photo-item:nth-child(3n+3){height:310px}
 .album-photo-item img.image-loading{opacity:0}
-.album-photo-item::after{content:'VIEW PHOTO ↗';position:absolute;left:17px;bottom:17px;color:#fff;background:rgba(14,83,215,.9);border-radius:30px;padding:9px 14px;font-size:10px;font-weight:800;opacity:0;transform:translateY(8px);transition:all .3s}
+.album-photo-item::after{content:'VIEW PHOTO ↗';position:absolute;left:17px;bottom:17px;color:#fff;background:rgba(14,83,215,.9);border-radius:30px;padding:9px 14px;font-size:11px;font-weight:600;opacity:0;transform:translateY(8px);transition:all .3s}
 .album-photo-item:hover::after{opacity:1;transform:none}
 .album-photo-item:focus-visible,.album-card:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
 .gallery-empty{padding:90px 20px;text-align:center;color:#8491A5;background:#fff;border-radius:12px}
@@ -131,7 +129,7 @@ const styles = `
 .gallery-viewer-nav-prev{left:25px}
 .gallery-viewer-nav-next{right:25px}
 .gallery-viewer-counter,.gallery-viewer-caption{position:absolute;left:50%;transform:translateX(-50%);font-size:13px}
-.gallery-viewer-counter{bottom:25px;color:#fff;font-weight:700;letter-spacing:.15em}
+.gallery-viewer-counter{bottom:25px;color:#fff;font-weight:600;letter-spacing:.15em}
 .gallery-viewer-caption{bottom:55px;color:#CBD5E1;max-width:70vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* Scroll animations */
@@ -155,10 +153,10 @@ const styles = `
 }
 @media(max-width:600px){
 .gallery-banner{padding:145px 20px 65px}
-.gallery-banner h1{font-size:43px}
-.gallery-banner p{font-size:14px}
+.gallery-hero-content{padding-top:0}
+.gallery-banner p{font-size:15px}
 .gallery-category-section{padding:5px 15px 30px}
-.gallery-filter-btn{padding:9px 15px;font-size:11px}
+.gallery-filter-btn{padding:9px 15px;font-size:12px}
 .album-collection,.album-photo-section{padding:35px 16px 65px}
 .album-heading{display:block}
 .album-editorial-grid,.album-photo-grid{grid-template-columns:1fr}

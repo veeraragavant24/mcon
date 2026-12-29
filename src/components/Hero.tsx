@@ -212,10 +212,6 @@ export default function Hero() {
         </button>
       </div>
 
-      {/* SLIDE NUMBER */}
-      <div className="absolute bottom-10 right-6 z-20 hidden text-xs font-semibold tracking-[0.2em] text-white/70 sm:block">
-        0{activeSlide + 1} <span className="text-gold">/</span> 04
-      </div>
 
       {/* FLOATING QUICK ACTIONS */}
       <FloatingActions

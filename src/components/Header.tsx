@@ -28,12 +28,14 @@ const navItems: NavItem[] = [
       { label: "About Us", href: "#about", page: "about" },
       { label: "Management", href: "#management", page: "management" },
       { label: "Principal", href: "#principal", page: "principal" },
+      { label: "Faculty", href: "#faculty", page: "faculty" },
     ],
   },
   { label: "Academics", href: "#academics", page: "courses" },
   { label: "Departments", href: "#departments", page: "departments" },
   { label: "Campus Life", href: "#gallery", page: "gallery" },
-  { label: "Faculty", href: "#faculty", page: "faculty" },
+  { label: "Facilities", href: "#facilities", page: "facilities" },
+  
   { label: "Contact", href: "#contact", page: "contact" },
 ];
 
