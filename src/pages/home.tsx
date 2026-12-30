@@ -143,21 +143,20 @@ function Introduction() {
             <br />
             Excellence
           </h2>
+{/* DESCRIPTION */}
+<p className="text-justify [text-align-last:left] [text-justify:inter-word] leading-relaxed text-navy/70">
+  At Madha College of Nursing, we believe that great nurses are made
+  through rigorous academic training, hands-on clinical exposure,
+  and character development rooted in compassion. Our 25-year legacy
+  reflects a deep commitment to producing healthcare professionals
+  who lead with both skill and heart.
+</p>
 
-          {/* DESCRIPTION */}
-          <p className="leading-relaxed text-navy/70">
-            At Madha College of Nursing, we believe that great nurses are made
-            through rigorous academic training, hands-on clinical exposure,
-            and character development rooted in compassion. Our 25-year legacy
-            reflects a deep commitment to producing healthcare professionals
-            who lead with both skill and heart.
-          </p>
-
-          <p className="leading-relaxed text-navy/70">
-            Learning and practical training take precedence here — our alumni
-            have been placed at several prestigious hospitals and healthcare
-            groups across India and abroad.
-          </p>
+<p className="text-justify [text-align-last:left] [text-justify:inter-word] leading-relaxed text-navy/70">
+  Learning and practical training take precedence here — our alumni
+  have been placed at several prestigious hospitals and healthcare
+  groups across India and abroad.
+</p>
 
           {/* BUTTON */}
           <div className="flex flex-wrap gap-4 pt-2">
@@ -198,7 +197,9 @@ function WhyChoose() {
                     <Icon className="h-6 w-6" strokeWidth={1.7} />
                   </span>
                   <h3 className="mb-2 font-display text-xl font-semibold text-navy">{item.title}</h3>
-                  <p className="text-sm leading-relaxed text-navy/65">{item.description}</p>
+                  <p className="text-justify [text-align-last:left] [text-justify:inter-word] text-sm leading-relaxed text-navy/65">
+  {item.description}
+</p>
                 </div>
               </Reveal>
             );
@@ -638,17 +639,17 @@ function ResearchInnovation() {
             </span>
           </h2>
 
-          <p
-            className={`mt-8 max-w-xl text-base leading-8 text-[#526078] transition-all delay-200 duration-1000 sm:text-lg ${
-              isVisible
-                ? 'translate-y-0 opacity-100'
-                : 'translate-y-8 opacity-0'
-            }`}
-          >
-            Our faculty and research scholars pursue impactful research
-            funded by DST, ICMR, and international bodies — driving
-            meaningful improvements in patient care and healthcare policy.
-          </p>
+         <p
+  className={`mt-8 max-w-xl text-justify [text-align-last:left] [text-justify:inter-word] text-base leading-8 text-[#526078] transition-all delay-200 duration-1000 sm:text-lg ${
+    isVisible
+      ? 'translate-y-0 opacity-100'
+      : 'translate-y-8 opacity-0'
+  }`}
+>
+  Our faculty and research scholars pursue impactful research
+  funded by DST, ICMR, and international bodies — driving
+  meaningful improvements in patient care and healthcare policy.
+</p>
 
           {/* ANIMATED STATISTICS */}
           <div className="mt-12 grid grid-cols-3 gap-4 sm:gap-8">
@@ -721,9 +722,9 @@ function ResearchInnovation() {
                   {card.highlight}
                 </p>
 
-                <p className="mt-4 text-[15px] leading-7 text-[#526078]">
-                  {card.description}
-                </p>
+                <p className="mt-4 text-justify [text-align-last:left] [text-justify:inter-word] text-[15px] leading-7 text-[#526078]">
+  {card.description}
+</p>
 
                 {/* BOTTOM ACCENT */}
                 <div className="mt-5 h-[2px] w-0 rounded-full bg-[#D6B568] transition-all duration-500 group-hover:w-14" />
@@ -808,13 +809,12 @@ function ClinicalTraining() {
               </h2>
 
               {/* DESCRIPTION */}
-              <p className="max-w-xl text-base leading-8 text-[#DCE5F3]/80 sm:text-lg">
-                Our students spend 50% of their academic time in live hospital
-                environments. Through structured rotations across 18 affiliated
-                hospitals, they develop clinical competency that employers
-                recognise from day one.
-              </p>
-
+              <p className="max-w-xl text-justify [text-align-last:left] [text-justify:inter-word] text-base leading-8 text-[#DCE5F3]/80 sm:text-lg">
+  Our students spend 50% of their academic time in live hospital
+  environments. Through structured rotations across 18 affiliated
+  hospitals, they develop clinical competency that employers
+  recognise from day one.
+</p>
               {/* FEATURES */}
               <ul className="mt-3 space-y-4">
                 {trainingFeatures.map((f, index) => (
@@ -983,10 +983,10 @@ function AlumniStories() {
                 {/* TOP GOLD ACCENT */}
                 <div className="absolute left-0 top-0 h-[3px] w-0 bg-gradient-to-r from-[#D6B568] to-[#F0DDAA] transition-all duration-700 group-hover:w-full" />
 
-                {/* DECORATIVE QUOTE */}
-                <div className="pointer-events-none absolute right-5 top-4 select-none font-serif text-8xl leading-none text-[#D6B568]/10 transition-all duration-500 group-hover:text-[#D6B568]/20">
-                  “
-                </div>
+              {/* DECORATIVE QUOTE */}
+<div className="pointer-events-none absolute right-5 top-4 select-none font-serif text-8xl leading-none text-[#D6B568]/10 transition-all duration-500 group-hover:text-[#D6B568]/20">
+  “
+</div>
 
                 {/* STAR RATINGS */}
                 <div className="mb-6 flex items-center gap-1">

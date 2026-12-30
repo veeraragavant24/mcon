@@ -115,14 +115,14 @@ const VISION_MISSION = [
     description:
       "To nurture students by developing their dedication, commitment, compassion, and goodwill towards patient care in both hospital and community settings. To establish a centre of excellence in nursing that offers outstanding, evidence-based educational programmes to advance patient care.",
     icon: Lightbulb,
-    number: "01",
+  
   },
   {
     title: "Our Mission",
     description:
       "Madha College of Nursing is dedicated to educating and producing nurses prepared to lead within the profession while advancing nursing research. We place immense importance on preparing highly trained professionals who are caring, innovative, and capable of addressing evolving healthcare needs while adhering to ethical and cultural values.",
     icon: Target,
-    number: "02",
+   
   },
 ];
 
@@ -549,12 +549,7 @@ export default function About({ navigate = () => {} }: AboutProps) {
           transform: rotate(-8deg) scale(1.08);
         }
 
-        .about-vm-number {
-          color: #dfe2ef;
-          font-family: 'Playfair Display', serif;
-          font-size: 46px;
-          font-weight: 700;
-        }
+      
 
         .about-vm-card h3 {
           margin: 0 0 15px;
@@ -562,13 +557,15 @@ export default function About({ navigate = () => {} }: AboutProps) {
           font-size: 29px;
         }
 
-        .about-vm-card p {
-          position: relative;
-          z-index: 1;
-          margin: 0;
-          color: var(--about-muted);
-        }
-
+       .about-vm-card p {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  color: var(--about-muted);
+  text-align: justify;
+  text-justify: inter-word;
+  text-align-last: left;
+}
         .about-vm-line {
           width: 48px;
           height: 3px;
@@ -768,11 +765,14 @@ export default function About({ navigate = () => {} }: AboutProps) {
         }
 
         .about-timeline-content p {
-          margin: 0;
-          color: var(--about-muted);
-          font-size: 14px;
-          line-height: 1.85;
-        }
+  margin: 0;
+  color: var(--about-muted);
+  font-size: 14px;
+  line-height: 1.85;
+  text-align: justify;
+  text-justify: inter-word;
+  text-align-last: left;
+}
 
 /* Alternating timeline card movement */
 /* TIMELINE CARDS MOVE TO THEIR OWN CENTRE DOT */
@@ -1429,7 +1429,7 @@ export default function About({ navigate = () => {} }: AboutProps) {
                       <div className="about-vm-icon">
                         <Icon size={27} />
                       </div>
-                      <span className="about-vm-number">{item.number}</span>
+                     
                     </div>
 
                     <h3>{item.title}</h3>

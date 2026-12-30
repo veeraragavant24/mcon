@@ -111,7 +111,7 @@ export default function Facilities() {
             {/* Label */}
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#D6B568]/50 bg-white/10 px-5 py-2 text-sm font-medium text-[#F2D99A]">
               <Sparkles size={15} />
-              Campus Life & Infrastructure
+               Student Life & Infrastructure
             </div>
 
             {/* Heading */}

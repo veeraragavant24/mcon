@@ -194,6 +194,11 @@ const styles = `
 .cr-page [data-anim]{opacity:1!important}
 .cr-page *,.cr-page *::before,.cr-page *::after{animation:none!important;transition:none!important}
 }
+.cr-curriculum-list li {
+  text-align: justify;
+  text-justify: inter-word;
+  text-align-last: left;
+}
 `
 
 export default function Courses({ navigate }: Props) {
@@ -293,9 +298,9 @@ export default function Courses({ navigate }: Props) {
                 {cards.filter(card => card.side === side).map(card => (
                   <article className="cr-card" key={card.heading}>
                     <h3>{card.heading}</h3>
-                    <ul>
-                      {card.items.map(item => <li key={item}>{item}</li>)}
-                    </ul>
+                   <ul className={card.heading === 'Curriculum Overview' ? 'cr-curriculum-list' : ''}>
+  {card.items.map(item => <li key={item}>{item}</li>)}
+</ul>
                   </article>
                 ))}
               </div>

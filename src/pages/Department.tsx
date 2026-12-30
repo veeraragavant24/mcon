@@ -457,9 +457,19 @@ export default function Departments({ navigate }: Props) {
 
                     <h3 style={mainHeading}>Department Overview</h3>
 
-                    <p style={{ color: '#334155', fontSize: 'clamp(16px, 1.35vw, 18px)', lineHeight: 1.8, marginBottom: 36 }}>
-                      {active.overview}
-                    </p>
+                   <p
+  style={{
+    color: '#334155',
+    fontSize: 'clamp(16px, 1.35vw, 18px)',
+    lineHeight: 1.8,
+    marginBottom: 36,
+    textAlign: 'justify',
+    textAlignLast: 'left',
+    textJustify: 'inter-word',
+  }}
+>
+  {active.overview}
+</p>
 
                     <h3 style={mainHeading}>Active Research Projects</h3>
 

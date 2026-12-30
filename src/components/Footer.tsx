@@ -93,18 +93,18 @@ export default function Footer({ navigate }: FooterProps) {
               onClick={() => navigate('home')}
               className="flex items-center gap-3 text-left"
             >
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-gold/50 bg-white/5">
-                <GraduationCap
-                  className="h-6 w-6 text-gold"
-                  strokeWidth={1.8}
-                />
-              </span>
+             <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-gold/50 bg-white p-1 shadow-sm">
+  <img
+    src="/logos/mdch-logo (1).png"
+    alt="Madha College of Nursing Logo"
+className="h-full w-full scale-125 object-contain"  />
+</span>
 
               <span>
                 <span className="block font-display text-xl font-semibold text-white">
                   Madha College
                 </span>
-                <span className="block text-sm font-medium tracking-wider text-lavender/75">
+                <span className="block text-sm font-medium tracking-wider text-gold">
                   of Nursing, Chennai
                 </span>
               </span>

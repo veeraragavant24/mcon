@@ -184,7 +184,7 @@ export default function Header({ navigate, onApplyNow }: HeaderProps) {
 
             <span className="min-w-0 leading-tight">
               <span
-                className={`block font-display text-[15px] font-semibold leading-tight transition-colors duration-500 min-[360px]:text-base min-[420px]:text-lg sm:whitespace-nowrap sm:text-xl md:text-2xl lg:text-base xl:text-lg 2xl:text-xl ${textColour}`}
+                className={`block font-display text-[17px] font-semibold leading-tight transition-colors duration-500 min-[360px]:text-lg min-[420px]:text-xl sm:whitespace-nowrap sm:text-[22px] md:text-[26px] lg:text-lg xl:text-[23px] 2xl:text-[28px] ${textColour}`}
               >
                 Madha College of Nursing
               </span>
