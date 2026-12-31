@@ -1,320 +1,267 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from 'react';
 import {
   BedDouble,
-  Bus,
+  BusFront,
   FlaskConical,
   BookOpen,
   Utensils,
   MonitorPlay,
-  CheckCircle2,
-  Sparkles,
-} from "lucide-react";
+  ArrowUpRight,
+} from 'lucide-react';
 
 const facilities = [
   {
-    number: "01",
-    title: "Hostel Facilities",
-    subtitle: "A comfortable home away from home",
+    number: '01',
+    title: 'Hostel Facilities',
+    subtitle: 'A comfortable home away from home',
     description:
-      "Our hostel provides a safe, comfortable and welcoming residential environment where students can relax, focus on their studies and build lasting friendships.",
-    features: ["Spacious and comfortable rooms", "Safe residential environment", "Clean and hygienic surroundings"],
-    image: "/facilities/hostel.jpg",
+      'Our hostel provides a safe, comfortable and welcoming residential environment where students can relax and focus on their studies.',
+    image: '/facilities/hostel.jpg',
     icon: BedDouble,
   },
   {
-    number: "02",
-    title: "Transport Facilities",
-    subtitle: "Safe and convenient campus travel",
+    number: '02',
+    title: 'Transport Facilities',
+    subtitle: 'Safe and convenient transportation',
     description:
-      "College transportation offers convenient connectivity for students and staff, helping make daily travel comfortable and dependable.",
-    features: ["Convenient transport services", "Well-maintained vehicles", "Reliable daily travel"],
-    image: "/facilities/transport.jpg",
-    icon: Bus,
+      'College transportation offers convenient connectivity for students and staff, making daily travel comfortable.',
+    image: '/facilities/transport.jpg',
+    icon: BusFront,
   },
   {
-    number: "03",
-    title: "Nursing Laboratories",
-    subtitle: "Learning through practical experience",
+    number: '03',
+    title: 'Nursing Laboratories',
+    subtitle: 'Learning through practical experience',
     description:
-      "Well-equipped nursing laboratories provide students with opportunities to develop essential clinical skills through practical demonstrations and simulation-based learning.",
-    features: ["Advanced nursing equipment", "Clinical practice facilities", "Hands-on skill development"],
-    image: "/facilities/laboratory.jpg",
+      'Well-equipped nursing laboratories provide hands-on training to develop essential clinical knowledge and practical skills.',
+    image: '/facilities/laboratory.jpg',
     icon: FlaskConical,
   },
   {
-    number: "04",
-    title: "Library",
-    subtitle: "A space for knowledge and discovery",
+    number: '04',
+    title: 'Library',
+    subtitle: 'A space for knowledge and discovery',
     description:
-      "Our library provides a peaceful academic environment with learning resources that support nursing education, research and continuous professional development.",
-    features: ["Nursing textbooks and journals", "Academic reference materials", "Quiet reading environment"],
-    image: "/facilities/library.jpg",
+      'Our library provides a peaceful academic environment with valuable resources for nursing education and research.',
+    image: '/facilities/library.jpg',
     icon: BookOpen,
   },
   {
-    number: "05",
-    title: "Mess & Dining",
-    subtitle: "A welcoming space to refresh and recharge",
+    number: '05',
+    title: 'Mess & Dining',
+    subtitle: 'A welcoming space to refresh and recharge',
     description:
-      "The dining facility offers students a comfortable place to enjoy their meals and spend time together in a clean and welcoming environment.",
-    features: ["Comfortable dining space", "Clean surroundings", "Organised dining facilities"],
-    image: "/facilities/mess.jpg",
+      'The dining facility offers a comfortable and hygienic environment for students to enjoy their meals.',
+    image: '/facilities/mess.jpg',
     icon: Utensils,
   },
   {
-    number: "06",
-    title: "Smart Classrooms",
-    subtitle: "Technology-enabled learning",
+    number: '06',
+    title: 'Smart Classrooms',
+    subtitle: 'Technology-enabled learning',
     description:
-      "Modern classroom facilities support interactive teaching and help students engage with academic concepts through digital learning resources.",
-    features: ["Digital teaching displays", "Audio-visual learning tools", "Interactive learning environment"],
-    image: "/facilities/smart-classroom.jpg",
+      'Modern classrooms with digital teaching tools support interactive, engaging and effective learning.',
+    image: '/facilities/smart-classroom.jpg',
     icon: MonitorPlay,
   },
 ];
 
 export default function Facilities() {
+  const pageRef = useRef<HTMLElement>(null);
+
+  // Scroll animations: replay each time an item comes back into view
   useEffect(() => {
-    const elements = document.querySelectorAll(".facility-reveal");
+    const root = pageRef.current;
+    if (!root || !('IntersectionObserver' in window)) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
+        entries.forEach(({ target, isIntersecting, intersectionRatio }) => {
+          const el = target as HTMLElement;
+          if (intersectionRatio >= 0.12) el.dataset.in = 'true';
+          else if (!isIntersecting) delete el.dataset.in;
         });
       },
-      { threshold: 0.18 }
+      { threshold: [0, 0.12] }
     );
 
-    elements.forEach((element) => observer.observe(element));
+    const animate = (
+      selector: string,
+      type: (i: number) => string,
+      delay: (i: number) => number
+    ) => {
+      root.querySelectorAll<HTMLElement>(selector).forEach((el, i) => {
+        el.dataset.anim = type(i);
+        el.style.animationDelay = `${delay(i)}s`;
+        observer.observe(el);
+      });
+    };
+
+    animate('.facilities-heading > *', () => 'up', (i) => i * 0.15);
+    animate(
+      '.facility-card',
+      (i) => (i % 2 === 0 ? 'left' : 'right'),
+      (i) => (i % 2) * 0.15
+    );
 
     return () => observer.disconnect();
   }, []);
 
   return (
-    <main className="facilities-page overflow-hidden bg-[#F5F7FC] text-[#071A36]">
-      {/* HERO - NO BACKGROUND IMAGE */}
-      <section
-        data-header-theme="dark"
-        className="relative isolate overflow-hidden bg-[#063DAC] pt-32 pb-20 sm:pt-36 sm:pb-24"
-      >
-        {/* Decorative circles */}
-        <div className="absolute -right-24 -top-32 h-96 w-96 rounded-full border border-white/10" />
-        <div className="absolute -right-12 -top-20 h-72 w-72 rounded-full border border-white/10" />
-        <div className="absolute -bottom-40 -left-20 h-80 w-80 rounded-full bg-[#0D4CC0]/50 blur-3xl" />
+    <main className="facilities-page" data-header-theme="light" ref={pageRef}>
 
-        <div className="container-x relative mx-auto px-5 lg:px-10">
-          <div className="mx-auto max-w-4xl text-center">
-            {/* Label */}
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#D6B568]/50 bg-white/10 px-5 py-2 text-sm font-medium text-[#F2D99A]">
-              <Sparkles size={15} />
-               Student Life & Infrastructure
-            </div>
+      {/* Section Heading */}
+      <section className="facilities-heading">
+        <span className="facilities-label">
+          STUDENT LIFE & INFRASTRUCTURE
+        </span>
 
-            {/* Heading */}
-            <h1 className="text-5xl font-semibold leading-tight text-white sm:text-6xl lg:text-7xl">
-              Our <span className="text-[#F2D99A]">Facilities</span>
-            </h1>
+        <h1>
+          Our <span>Facilities</span>
+        </h1>
 
-            {/* Gold underline */}
-            <div className="mx-auto mt-6 h-[3px] w-28 rounded-full bg-[#D6B568]" />
+        <div className="heading-line" />
 
-            {/* Description */}
-            <p className="mx-auto mt-7 max-w-2xl text-base leading-8 text-white/80 sm:text-lg">
-              A supportive campus environment designed to nurture learning,
-              encourage personal growth and prepare compassionate nursing
-              professionals for the future.
-            </p>
-          </div>
-        </div>
-
-        {/* Bottom gold accent */}
-        <div className="absolute bottom-0 left-0 h-1 w-full bg-gradient-to-r from-transparent via-[#D6B568] to-transparent" />
+        <p>
+          Creating a supportive environment that encourages learning,
+          personal growth and professional excellence.
+        </p>
       </section>
 
-      {/* INTRODUCTION */}
-      <section data-header-theme="light" className="px-5 py-16 sm:py-20">
-        <div className="container-x mx-auto max-w-4xl text-center facility-reveal facility-content">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-[#0D4CC0]">
-            Experience Campus Life
-          </p>
-
-          <h2 className="text-4xl font-semibold text-[#071A36] sm:text-5xl">
-            Everything You Need to <span className="text-[#063DAC]">Grow</span>
-          </h2>
-
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-slate-600">
-            From comfortable accommodation to practical learning spaces, our
-            facilities create an environment where students can learn, develop
-            and achieve their ambitions.
-          </p>
-        </div>
-      </section>
-
-      {/* FACILITY SECTIONS */}
-      <section data-header-theme="light" className="container-x mx-auto space-y-16 px-5 pb-20 sm:space-y-24 lg:px-10">
-        {facilities.map((facility, index) => {
+      {/* Facilities Grid */}
+      <section className="facilities-grid">
+        {facilities.map((facility) => {
           const Icon = facility.icon;
-          const reverse = index % 2 !== 0;
 
           return (
-            <article
-              key={facility.number}
-              className={`grid items-center gap-8 lg:grid-cols-2 lg:gap-16 ${
-                reverse ? "lg:[&>div:first-child]:order-2" : ""
-              }`}
-            >
-              {/* IMAGE REVEAL */}
-              <div className="facility-reveal facility-image relative">
-                <div className="relative overflow-hidden rounded-2xl border border-[#D6B568]/30 bg-white p-2 shadow-[0_15px_45px_rgba(7,26,54,0.10)]">
-                  <img
-                    src={facility.image}
-                    alt={facility.title}
-                    className="h-64 w-full rounded-xl object-cover sm:h-80 lg:h-[360px]"
-                    loading="lazy"
-                  />
-                  <div className="pointer-events-none absolute inset-2 rounded-xl ring-1 ring-inset ring-white/20" />
-                </div>
+            <article className="facility-card" key={facility.number}>
 
-                <div className="absolute -bottom-4 left-5 rounded-xl bg-[#063DAC] px-5 py-3 text-white shadow-lg">
-                  <span className="text-xs font-semibold tracking-[0.2em] text-[#F2D99A]">
-                    FACILITY
+              <div className="facility-image">
+                <img src={facility.image} alt={facility.title} loading="lazy" />
+                <span className="facility-number">{facility.number}</span>
+              </div>
+
+              <div className="facility-content">
+                <div className="facility-top">
+                  <div className="facility-icon">
+                    <Icon size={22} strokeWidth={1.7} />
+                  </div>
+
+                  <span className="facility-arrow">
+                    <ArrowUpRight size={18} />
                   </span>
-                  <p className="text-xl font-semibold">{facility.number}</p>
-                </div>
-              </div>
-
-              {/* CONTENT FADE UP */}
-              <div className="facility-reveal facility-content pt-3">
-                <div className="mb-6 flex items-center gap-4">
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#063DAC] text-[#F2D99A] shadow-lg shadow-[#063DAC]/20">
-                    <Icon size={27} strokeWidth={1.8} />
-                  </div>
-
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#0D4CC0]">
-                      {facility.number} / Campus Facilities
-                    </p>
-                    <div className="mt-2 h-[2px] w-12 rounded-full bg-[#D6B568]" />
-                  </div>
                 </div>
 
-                <h3 className="text-4xl font-semibold leading-tight text-[#071A36] sm:text-5xl">
-                  {facility.title}
-                </h3>
+                <h2>{facility.title}</h2>
+                <h3>{facility.subtitle}</h3>
+                <p>{facility.description}</p>
 
-                <p className="mt-3 text-base font-medium text-[#063DAC]">
-                  {facility.subtitle}
-                </p>
-
-                <p className="mt-5 text-base leading-8 text-slate-600">
-                  {facility.description}
-                </p>
-
-                <ul className="mt-6 space-y-3">
-                  {facility.features.map((feature) => (
-                    <li
-                      key={feature}
-                      className="flex items-center gap-3 text-[15px] text-slate-700"
-                    >
-                      <CheckCircle2
-                        size={18}
-                        className="shrink-0 text-[#D6B568]"
-                      />
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
+                <div className="facility-bottom-line" />
               </div>
+
             </article>
           );
         })}
       </section>
 
-      {/* CLOSING SECTION */}
-      <section data-header-theme="dark" className="relative overflow-hidden bg-[#071A36] px-5 py-16 text-center sm:py-20">
-        <div className="absolute -right-20 -top-32 h-72 w-72 rounded-full bg-[#063DAC]/40 blur-3xl" />
-        <div className="absolute -bottom-32 -left-20 h-72 w-72 rounded-full bg-[#0D4CC0]/30 blur-3xl" />
-
-        <div className="relative mx-auto max-w-3xl facility-reveal facility-content">
-          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#D6B568]">
-            Madha College of Nursing
-          </p>
-
-          <h2 className="mt-5 text-4xl font-semibold text-white sm:text-6xl">
-            A Better Environment for a
-            <span className="block text-[#F2D99A]">Brighter Tomorrow</span>
-          </h2>
-
-          <p className="mx-auto mt-6 max-w-xl text-base leading-7 text-white/70">
-            Every facility contributes to a campus experience that supports
-            academic excellence, practical skills and personal development.
-          </p>
-
-          <div className="mx-auto mt-8 h-[3px] w-20 rounded-full bg-[#D6B568]" />
-        </div>
-      </section>
-
-      {/* FONTS AND ANIMATIONS */}
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&display=swap');
 
-        .facilities-page,
-        .facilities-page p,
-        .facilities-page li {
-          font-family: 'Jost', system-ui, sans-serif;
+        .facilities-page { width: 100%; min-height: 100vh; background: #F3F6FC;
+          padding: 65px 6% 85px; overflow: hidden; }
+
+        .facilities-page h1, .facilities-page h2,
+        .facilities-page h3, .facilities-page p {
+          font-family: 'Cormorant Garamond', serif;
+          font-variant-numeric: lining-nums;
         }
 
-        .facilities-page h1,
-        .facilities-page h2,
-        .facilities-page h3 {
-          font-family: 'Cormorant Garamond', Georgia, serif;
+        /* HEADING */
+        .facilities-heading { max-width: 760px; margin: 70px auto 48px; text-align: center; }
+        .facilities-label { display: inline-block; color: #ac8506; font-size: 12px;
+          font-weight: 700; letter-spacing: 2px; margin-bottom: 12px; }
+        .facilities-heading h1 { font-size: clamp(38px, 5vw, 56px); font-weight: 700; color: #071A36; margin: 0; }
+        .facilities-heading h1 span { color: #063DAC; }
+        .heading-line { width: 65px; height: 3px; background: #D6B568; margin: 17px auto; border-radius: 10px; }
+        .facilities-heading p { color: #000; font-size: 20px; font-weight: 600; line-height: 1.6; margin: 0; }
+
+        /* GRID AND CARDS */
+        .facilities-grid { max-width: 1250px; margin: 0 auto; display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+        .facility-card { position: relative; display: flex; align-items: stretch; min-height: 205px;
+          background: #FFF; border: 1px solid #E2E8F0; border-radius: 16px; overflow: hidden;
+          box-shadow: 0 5px 20px rgba(7,26,54,.045);
+          transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease; }
+        .facility-card:hover { transform: translateY(-7px); border-color: #D6B568;
+          box-shadow: 0 18px 36px rgba(7,26,54,.13); }
+
+        /* Light sweep on hover */
+        .facility-card::after { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 35%;
+          background: linear-gradient(90deg, transparent, rgba(214,181,104,.18), transparent);
+          transform: skewX(-20deg); pointer-events: none; }
+        .facility-card:hover::after { left: 130%; transition: left .9s ease; }
+
+        .facility-image { position: relative; flex: 0 0 37%; min-height: 205px; overflow: hidden; padding: 10px; }
+        .facility-image img { display: block; width: 100%; height: 100%; min-height: 185px; object-fit: cover;
+          border-radius: 11px; transition: transform .6s ease; }
+        .facility-card:hover .facility-image img { transform: scale(1.07); }
+        .facility-number { position: absolute; top: 18px; left: 18px; background: #071A36; color: #F0DDAA;
+          font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 6px; border: 1px solid #D6B568; }
+
+        .facility-content { flex: 1; min-width: 0; padding: 18px 18px 16px 12px;
+          display: flex; flex-direction: column; justify-content: center; }
+        .facility-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+        .facility-icon { width: 39px; height: 39px; border-radius: 10px; display: flex; align-items: center;
+          justify-content: center; color: #063DAC; background: #EEF4FF; border: 1px solid #DCE7FA;
+          transition: transform .4s ease, background .3s ease, color .3s ease; }
+        .facility-card:hover .facility-icon { transform: rotate(-8deg) scale(1.1); background: #063DAC; color: #FFF; }
+        .facility-arrow { color: #D6B568; transition: transform .3s ease; }
+        .facility-card:hover .facility-arrow { transform: translate(3px, -3px); }
+
+        .facility-content h2 { color: #071A36; font-size: 24px; line-height: 1.3; font-weight: 700; margin: 0 0 5px; }
+        .facility-content h3 { color: #8C6A1F; font-size: 17px; font-weight: 700; margin: 0 0 9px; }
+        .facility-content p { color: #000; font-size: 17px; font-weight: 600; line-height: 1.45; margin: 0; }
+        .facility-bottom-line { width: 38px; height: 2px; background: #D6B568; margin-top: 13px;
+          border-radius: 5px; transition: width .35s ease; }
+        .facility-card:hover .facility-bottom-line { width: 80px; }
+
+        /* SCROLL ANIMATIONS */
+        .facilities-page [data-anim] { opacity: 0; }
+        .facilities-page [data-anim][data-in] { opacity: 1; animation-duration: 1.3s;
+          animation-timing-function: cubic-bezier(.22,1,.36,1); animation-fill-mode: backwards; }
+        .facilities-page [data-anim="up"][data-in] { animation-name: fac-up; }
+        .facilities-page [data-anim="left"][data-in] { animation-name: fac-left; }
+        .facilities-page [data-anim="right"][data-in] { animation-name: fac-right; }
+        @keyframes fac-up { from { opacity: 0; translate: 0 35px; } }
+        @keyframes fac-left { from { opacity: 0; translate: -70px 0; } }
+        @keyframes fac-right { from { opacity: 0; translate: 70px 0; } }
+
+        @media (max-width: 900px) {
+          .facilities-page { padding-left: 4%; padding-right: 4%; }
+          .facilities-grid { grid-template-columns: 1fr; gap: 18px; }
         }
 
-        .facility-reveal {
-          opacity: 0;
-          transition:
-            opacity 900ms ease,
-            transform 900ms cubic-bezier(.2,.7,.2,1),
-            clip-path 1100ms cubic-bezier(.2,.7,.2,1);
-        }
-
-        /* Images reveal from left to right */
-        .facility-image {
-          transform: translateX(-55px);
-          clip-path: inset(0 100% 0 0);
-        }
-
-        .facility-image.is-visible {
-          opacity: 1;
-          transform: translateX(0);
-          clip-path: inset(0 0 0 0);
-        }
-
-        /* Content fades upward */
-        .facility-content {
-          transform: translateY(45px);
-        }
-
-        .facility-content.is-visible {
-          opacity: 1;
-          transform: translateY(0);
+        @media (max-width: 640px) {
+          .facilities-page { padding: 45px 5% 60px; }
+          .facilities-heading { margin-bottom: 30px; }
+          .facilities-heading p { font-size: 18px; }
+          .facility-image { flex-basis: 36%; padding: 8px; }
+          .facility-content { padding: 12px 12px 12px 7px; }
+          .facility-icon { width: 33px; height: 33px; }
+          .facility-content h2 { font-size: 20px; }
+          .facility-content h3 { font-size: 14px; }
+          .facility-content p { font-size: 15px; }
+          .facility-arrow { display: none; }
         }
 
         @media (prefers-reduced-motion: reduce) {
-          .facility-reveal,
-          .facility-image,
-          .facility-content {
-            opacity: 1;
-            transform: none;
-            clip-path: none;
-            transition: none;
-          }
+          .facilities-page [data-anim] { opacity: 1 !important; animation: none !important; }
+          .facility-card, .facility-image img, .facility-icon,
+          .facility-arrow, .facility-bottom-line { transition: none; }
+          .facility-card::after { display: none; }
         }
       `}</style>
+
     </main>
   );
 }

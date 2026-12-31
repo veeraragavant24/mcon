@@ -1,9 +1,11 @@
-import { useEffect, useRef, useState, type MouseEvent } from "react";
+
+import { useEffect, useState, type MouseEvent } from "react";
 import { ChevronDown, Menu, X, Phone } from "lucide-react";
 import { college } from "@/lib/content";
 import type { Page } from "../App";
 
 interface HeaderProps {
+  currentPage: Page;
   navigate: (page: Page) => void;
   onApplyNow: () => void;
 }
@@ -33,71 +35,38 @@ const navItems: NavItem[] = [
   { label: "Departments", href: "#departments", page: "departments" },
   { label: "Campus Life", href: "#gallery", page: "gallery" },
   { label: "Facilities", href: "#facilities", page: "facilities" },
-  { label: "Contact", href: "#contact", page: "contact" },
+  { label: "Alumni", href: "#alumni", page: "alumni" },
 ];
 
-export default function Header({ navigate, onApplyNow }: HeaderProps) {
-  const headerRef = useRef<HTMLElement>(null);
-  const [isDark, setIsDark] = useState(true);
+export default function Header({
+  currentPage,
+  navigate,
+  onApplyNow,
+}: HeaderProps) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [openSub, setOpenSub] = useState<string | null>(null);
-  const [closedMenu, setClosedMenu] = useState<string | null>(null);
 
   const closeDrawer = () => {
     setDrawerOpen(false);
     setOpenSub(null);
   };
 
-  // Match the header text colour to the section behind it
-  useEffect(() => {
-    const updateHeaderTheme = () => {
-      const headerBottom =
-        headerRef.current?.getBoundingClientRect().bottom ?? 104;
-      let currentTheme = "dark";
-
-      document
-        .querySelectorAll<HTMLElement>("[data-header-theme]")
-        .forEach((section) => {
-          const rect = section.getBoundingClientRect();
-          if (
-            rect.top <= headerBottom + 5 &&
-            rect.bottom > headerBottom + 5
-          ) {
-            currentTheme = section.dataset.headerTheme || "dark";
-          }
-        });
-
-      setIsDark(currentTheme === "dark");
-    };
-
-    updateHeaderTheme();
-    window.addEventListener("scroll", updateHeaderTheme, { passive: true });
-    window.addEventListener("resize", updateHeaderTheme);
-
-    const observer = new MutationObserver(updateHeaderTheme);
-    observer.observe(document.body, { childList: true, subtree: true });
-
-    return () => {
-      window.removeEventListener("scroll", updateHeaderTheme);
-      window.removeEventListener("resize", updateHeaderTheme);
-      observer.disconnect();
-    };
-  }, []);
-
-  // Lock page scroll while the drawer is open, and close it on Escape
-  // or when the screen grows to the desktop layout
+  // Lock page scrolling while mobile menu is open
   useEffect(() => {
     if (!drawerOpen) return;
 
     const desktop = window.matchMedia("(min-width: 1024px)");
+
     const handleScreenChange = () => {
       if (desktop.matches) closeDrawer();
     };
+
     const handleKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") closeDrawer();
     };
 
     document.body.style.overflow = "hidden";
+
     desktop.addEventListener("change", handleScreenChange);
     window.addEventListener("keydown", handleKey);
 
@@ -116,54 +85,224 @@ export default function Header({ navigate, onApplyNow }: HeaderProps) {
       event.preventDefault();
       navigate(item.page);
     }
+
     closeDrawer();
   };
-
-  const textColour = isDark ? "text-white" : "text-navy";
-  const mobileHover = isDark ? "hover:bg-white/10" : "hover:bg-navy/10";
 
   return (
     <>
       <style>{`
-        .golden-ribbon {
-          position: relative;
-          width: 100%;
-          max-width: 220px;
-          height: 3px;
-          margin: 8px auto 0;
-          border-radius: 20px;
-          background: linear-gradient(90deg, transparent, #a77b32, #ffe7a3, #d6b568, transparent);
+        /* Luxury navy and blue gradient header */
+
+        .header-luxury-bg {
+         
+          isolation: isolate;
+          background:
+            radial-gradient(
+              ellipse at 48% 0%,
+              rgba(13, 76, 192, 0.75),
+              transparent 55%
+            ),
+            linear-gradient(
+              115deg,
+              #071a36 0%,
+              #063dac 42%,
+              #0b48ad 65%,
+              #071a36 100%
+            );
+        
+          box-shadow: 0 8px 24px rgba(7, 26, 54, 0.3);
+          overflow: visible;
         }
 
-        .golden-star {
+        /* Diagonal blue light streaks */
+
+        .header-luxury-bg::before {
+          content: "";
           position: absolute;
-          left: 50%;
-          top: 50%;
-          color: #f1ca5c;
-          font-size: clamp(18px, 4vw, 28px);
-          line-height: 1;
-          text-shadow: 0 0 5px #fff, 0 0 10px #eeb329, 0 0 20px #ac8b3e;
-          transform: translate(-50%, -50%);
-          animation: starRotate 3s linear infinite;
+          inset: 0;
+          z-index: -1;
+          pointer-events: none;
+          background: repeating-linear-gradient(
+            145deg,
+            transparent 0%,
+            transparent 42%,
+            rgba(30, 100, 220, 0.16) 43%,
+            rgba(30, 100, 220, 0.08) 51%,
+            transparent 52%,
+            transparent 65%
+          );
         }
 
-        @keyframes starRotate {
-          from { transform: translate(-50%, -50%) rotate(0deg); }
-          to { transform: translate(-50%, -50%) rotate(360deg); }
+     /* Premium Luxury Gold Ribbon */
+
+.premium-divider {
+  position: relative;
+  width: 200px;
+  height: 5px;
+  margin: 12px auto 0;
+  border-radius: 999px;
+
+  background: linear-gradient(
+    90deg,
+    #6b4a00 0%,
+    #b8860b 10%,
+    #ffd54f 25%,
+    #fff3b0 50%,
+    #ffd54f 75%,
+    #b8860b 90%,
+    #6b4a00 100%
+  );
+
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.7) inset,
+    0 -1px 0 rgba(0,0,0,.25) inset,
+    0 0 10px rgba(255,215,0,.45),
+    0 0 20px rgba(255,215,0,.25);
+
+  overflow: visible;
+}
+
+/* Metallic shine animation */
+
+.premium-divider::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 30%;
+  height: 100%;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,.9),
+    transparent
+  );
+
+  transform: skewX(-25deg);
+  animation: goldShine 3.5s infinite;
+}
+
+/* Center diamond */
+
+.premium-divider::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 15px;
+  height: 15px;
+
+  transform: translate(-50%,-50%) rotate(45deg);
+
+  background: linear-gradient(
+    135deg,
+    #fff9d6,
+    #ffd54f,
+    #b8860b
+  );
+
+  border: 1px solid rgba(255,255,255,.7);
+
+  box-shadow:
+    0 0 8px rgba(255,215,0,.8),
+    0 0 16px rgba(255,215,0,.45);
+}
+
+@keyframes goldShine {
+  from {
+    left: -50%;
+  }
+  to {
+    left: 113%;
+  }
+}
+/* Phones */
+.premium-divider::before { animation-name: goldShineMobile; }
+@keyframes goldShineMobile {
+  from { left: -20%; }
+  to   { left: 90%; }
+}
+
+/* Small tablets */
+@media (min-width: 640px) {
+  .premium-divider::before { animation-name: goldShineTablet; }
+}
+@keyframes goldShineTablet {
+  from { left: -30%; }
+  to   { left: 108%; }
+}
+
+/* Small laptops */
+@media (min-width: 1024px) {
+  .premium-divider::before { animation-name: goldShineLaptop; }
+}
+@keyframes goldShineLaptop {
+  from { left: -20%; }
+  to   { left: 80%; }
+}
+
+/* Desktops */
+@media (min-width: 1280px) {
+  .premium-divider::before { animation-name: goldShineDesktop; }
+}
+@keyframes goldShineDesktop {
+  from { left: -50%; }
+  to   { left: 100%; }
+}
+
+/* Large screens */
+@media (min-width: 1536px) {
+  .premium-divider::before { animation-name: goldShineLarge; }
+}
+@keyframes goldShineLarge {
+  from { left: -50%; }
+  to   { left: 113%; }
+}
+
+        /* Navigation hover underline */
+
+        .nav-link {
+          position: relative;
+        }
+
+        .nav-link::after {
+          content: "";
+          position: absolute;
+          left: 0;
+          bottom: 2px;
+          width: 0;
+          height: 2px;
+          border-radius: 10px;
+          background: #d6b568;
+          transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after,
+        .nav-link:focus-visible::after {
+          width: 100%;
         }
 
         @media (prefers-reduced-motion: reduce) {
-          .golden-star { animation: none; }
+          .golden-star {
+            animation: none;
+          }
+
+          .nav-link::after {
+            transition: none;
+          }
         }
       `}</style>
 
-      <header
-        ref={headerRef}
-        className="fixed inset-x-0 top-10 z-50 bg-transparent transition-colors duration-500"
-        data-theme={isDark ? "dark" : "light"}
-      >
+      {/* Main Header */}
+<header
+  className="header-luxury-bg fixed top-10 inset-x-0 w-full z-50 transition-all duration-500"
+>
         <div className="container-x flex h-16 items-center justify-between gap-2 sm:h-20 sm:gap-4 lg:gap-3 xl:gap-4">
-          {/* Logo and college name */}
+
+          {/* College Logo and Title */}
+
           <a
             href="#home"
             onClick={(event) => {
@@ -177,24 +316,25 @@ export default function Header({ navigate, onApplyNow }: HeaderProps) {
             <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white shadow-md ring-2 ring-gold/70 min-[360px]:h-12 min-[360px]:w-12 sm:h-16 sm:w-16 lg:h-12 lg:w-12 xl:h-14 xl:w-14 2xl:h-16 2xl:w-16">
               <img
                 src="/logos/mdch-logo (1).png"
-                alt=""
+                alt="Madha College of Nursing logo"
                 className="h-full w-full scale-110 object-contain"
               />
             </div>
 
             <span className="min-w-0 leading-tight">
-              <span
-                className={`block font-display text-[17px] font-semibold leading-tight transition-colors duration-500 min-[360px]:text-lg min-[420px]:text-xl sm:whitespace-nowrap sm:text-[22px] md:text-[26px] lg:text-lg xl:text-[23px] 2xl:text-[28px] ${textColour}`}
-              >
-                Madha College of Nursing
-              </span>
-              <span className="golden-ribbon block" aria-hidden="true">
-                <span className="golden-star">✦</span>
-              </span>
+              <span className="block whitespace-nowrap font-display text-[13px] font-semibold uppercase leading-tight text-white min-[360px]:text-[15px] min-[420px]:text-[17px] sm:text-[20px] md:text-[23px] lg:text-base xl:text-[20px] 2xl:text-[25px]">
+  Madha College of Nursing
+</span>
+
+             <span
+  className="premium-divider block"
+  aria-hidden="true"
+/>
             </span>
           </a>
 
-          {/* Desktop navigation (1024px and up) */}
+          {/* Desktop Navigation */}
+
           <nav
             className="hidden shrink-0 items-center gap-3 lg:flex xl:gap-5 2xl:gap-7"
             aria-label="Primary"
@@ -203,40 +343,36 @@ export default function Header({ navigate, onApplyNow }: HeaderProps) {
               <div
                 key={item.label}
                 className="group relative"
-                onMouseEnter={() => setClosedMenu(null)}
-                onMouseLeave={() => setClosedMenu(null)}
               >
                 <a
                   href={item.href}
-                  onClick={(event) => {
-                    setClosedMenu(null);
-                    handleNavigation(event, item);
-                  }}
-                  className={`flex items-center gap-1 whitespace-nowrap py-2 text-[13px] font-medium transition-colors xl:text-sm duration-500 group-hover:text-gold ${textColour}`}
-                  aria-haspopup={item.children ? "true" : undefined}
+                  onClick={(event) =>
+                    handleNavigation(event, item)
+                  }
+                  className="nav-link flex items-center gap-1 whitespace-nowrap py-2 text-[13px] font-medium text-white transition-colors duration-300 hover:text-gold xl:text-sm"
+                  aria-haspopup={
+                    item.children ? "true" : undefined
+                  }
                 >
                   {item.label}
+
                   {item.children && (
                     <ChevronDown className="h-3.5 w-3.5 transition-transform duration-300 group-hover:rotate-180" />
                   )}
                 </a>
 
+                {/* Dropdown Menu */}
+
                 {item.children && (
-                  <div
-                    className={`invisible absolute left-1/2 top-full z-10 w-56 -translate-x-1/2 translate-y-2 pt-3 opacity-0 transition-all duration-300 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 ${
-                      closedMenu === item.label ? "!invisible !opacity-0" : ""
-                    }`}
-                  >
+                  <div className="invisible absolute left-1/2 top-full z-10 w-56 -translate-x-1/2 translate-y-2 pt-3 opacity-0 transition-all duration-300 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
                     <ul className="overflow-hidden rounded-2xl border border-gold/25 bg-navy py-2 shadow-card">
                       {item.children.map((child) => (
                         <li key={child.label}>
                           <a
                             href={child.href}
-                            onClick={(event) => {
-                              handleNavigation(event, child);
-                              setClosedMenu(item.label);
-                              event.currentTarget.blur();
-                            }}
+                            onClick={(event) =>
+                              handleNavigation(event, child)
+                            }
                             className="block px-5 py-2.5 text-sm text-lavender transition-colors hover:bg-royal/40 hover:text-gold"
                           >
                             {child.label}
@@ -250,7 +386,8 @@ export default function Header({ navigate, onApplyNow }: HeaderProps) {
             ))}
           </nav>
 
-          {/* Apply Now and menu button */}
+          {/* Apply Now and Mobile Menu */}
+
           <div className="flex shrink-0 items-center gap-3">
             <button
               type="button"
@@ -265,7 +402,7 @@ export default function Header({ navigate, onApplyNow }: HeaderProps) {
               onClick={() => setDrawerOpen(true)}
               aria-label="Open navigation menu"
               aria-expanded={drawerOpen}
-              className={`rounded-full p-2.5 transition-all duration-500 lg:hidden ${textColour} ${mobileHover}`}
+              className="rounded-full p-2.5 text-white transition-all duration-300 hover:bg-white/10 lg:hidden"
             >
               <Menu className="h-6 w-6" />
             </button>
@@ -273,19 +410,24 @@ export default function Header({ navigate, onApplyNow }: HeaderProps) {
         </div>
       </header>
 
-      {/* Mobile and tablet drawer */}
+      {/* Mobile and Tablet Navigation Drawer */}
+
       <div
         className={`fixed inset-0 z-[60] transition-[visibility] duration-300 lg:hidden ${
           drawerOpen ? "visible" : "invisible"
         }`}
         aria-hidden={!drawerOpen}
       >
+        {/* Background Overlay */}
+
         <div
           className={`absolute inset-0 bg-navy-deep/70 backdrop-blur-sm transition-opacity duration-300 ${
             drawerOpen ? "opacity-100" : "opacity-0"
           }`}
           onClick={closeDrawer}
         />
+
+        {/* Drawer */}
 
         <aside
           role="dialog"
@@ -295,8 +437,13 @@ export default function Header({ navigate, onApplyNow }: HeaderProps) {
             drawerOpen ? "translate-x-0" : "translate-x-full"
           }`}
         >
+          {/* Drawer Header */}
+
           <div className="flex items-center justify-between border-b border-white/10 px-5 py-3 sm:px-6 sm:py-5">
-            <span className="font-display text-lg text-lavender">Menu</span>
+            <span className="font-display text-lg text-lavender">
+              Menu
+            </span>
+
             <button
               type="button"
               onClick={closeDrawer}
@@ -306,6 +453,8 @@ export default function Header({ navigate, onApplyNow }: HeaderProps) {
               <X className="h-6 w-6" />
             </button>
           </div>
+
+          {/* Mobile Navigation Links */}
 
           <nav
             className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-4 sm:px-6 sm:py-6"
@@ -319,15 +468,22 @@ export default function Header({ navigate, onApplyNow }: HeaderProps) {
                       <button
                         type="button"
                         onClick={() =>
-                          setOpenSub(openSub === item.label ? null : item.label)
+                          setOpenSub(
+                            openSub === item.label
+                              ? null
+                              : item.label
+                          )
                         }
                         aria-expanded={openSub === item.label}
                         className="flex w-full items-center justify-between rounded-xl px-4 py-3 text-base font-medium text-lavender transition-colors hover:bg-white/10 hover:text-gold"
                       >
                         {item.label}
+
                         <ChevronDown
                           className={`h-4 w-4 transition-transform duration-300 ${
-                            openSub === item.label ? "rotate-180" : ""
+                            openSub === item.label
+                              ? "rotate-180"
+                              : ""
                           }`}
                         />
                       </button>
@@ -359,7 +515,9 @@ export default function Header({ navigate, onApplyNow }: HeaderProps) {
                   ) : (
                     <a
                       href={item.href}
-                      onClick={(event) => handleNavigation(event, item)}
+                      onClick={(event) =>
+                        handleNavigation(event, item)
+                      }
                       className="block rounded-xl px-4 py-3 text-base font-medium text-lavender transition-colors hover:bg-white/10 hover:text-gold"
                     >
                       {item.label}
@@ -369,6 +527,8 @@ export default function Header({ navigate, onApplyNow }: HeaderProps) {
               ))}
             </ul>
           </nav>
+
+          {/* Mobile Bottom Actions */}
 
           <div className="space-y-2 border-t border-white/10 px-5 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-4 sm:space-y-3 sm:px-6">
             <button
@@ -381,6 +541,7 @@ export default function Header({ navigate, onApplyNow }: HeaderProps) {
             >
               Apply Now
             </button>
+
             <a
               href={college.phoneHref}
               className="flex w-full items-center justify-center gap-2 rounded-full border border-white/30 px-6 py-3 text-sm font-semibold text-lavender transition-colors hover:border-gold hover:text-gold"

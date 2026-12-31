@@ -5,8 +5,6 @@ type Page = 'home' | 'about' | 'courses' | 'departments' | 'gallery' | 'contact'
 interface Props { navigate: (p: Page) => void }
 interface GalleryImage { id: string; cat: string; event: string; alt: string }
 
-const CATEGORIES = ['All', 'Campus', 'Clinical', 'Laboratory', 'Events', 'Students']
-
 /* ---------- Images ---------- */
 const range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i)
 
@@ -48,39 +46,33 @@ const IMAGES: GalleryImage[] = [
   clinical(OBG, 12, CARE),
   clinical(OBG, 13, CARE),
   clinical(OBG, 14, CARE),
-  ...set('Campus', 'Campus', 'Madha College of Nursing campus', [1, 3, 2, 4], n => `/campus/campus${n}.png`),
 ]
 
 /* ---------- Styles ---------- */
 const styles = `
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500;600&display=swap');
 .gallery-page,.gallery-viewer{font-family:'Jost',system-ui,sans-serif}
 .gallery-page{width:100%;min-height:100vh;background:#fff;overflow-x:hidden;color:#0D2B59;--blue:#0E53D7;--navy:#0D2B59;--gold:#D6B568}
 .gallery-page button,.gallery-viewer button{font-family:inherit}
-.gallery-page h1,.gallery-page h2,.gallery-page h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600}
-.gallery-banner{position:relative;overflow:hidden;padding:80px 30px 60px;text-align:center;background:linear-gradient(135deg,#063DAC,#0D4CC0 50%,#172554)}
+.gallery-page h1,.gallery-page h2,.gallery-page h3,.gallery-page p,.gallery-page .album-card-title{font-family:'Cormorant Garamond',Georgia,serif;font-variant-numeric:lining-nums;font-weight:600}
+.gallery-banner{position:relative;overflow:hidden;padding:80px 30px 10px;text-align:center;background:linear-gradient(135deg,#063DAC,#0D4CC0 50%,#172554)}
 .gallery-banner::before,.gallery-banner::after{content:'';position:absolute;border-radius:50%}
 .gallery-banner::before{width:180px;height:180px;border:1px solid rgba(214,181,104,.4);top:70px;left:-90px}
 .gallery-banner::after{width:240px;height:240px;border:1px solid rgba(255,255,255,.16);bottom:-130px;right:-90px}
 .gallery-hero-content{position:relative;z-index:2;max-width:900px;margin:0 auto;padding-top:60px}
 .gallery-eyebrow{display:inline-flex;align-items:center;gap:10px;color:#F0DDAA;font-size:13px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;margin-bottom:22px}
 .gallery-eyebrow::before,.gallery-eyebrow::after{content:'';width:28px;height:1px;background:var(--gold)}
-.gallery-banner h1{font-size:clamp(36px,4.5vw,60px);color:#fff;line-height:1.08;margin:0}
+.gallery-banner h1{font-size:clamp(38px,4.5vw,60px);color:#fff;line-height:1.08;margin:0}
 .gallery-banner h1 span{color:var(--gold)}
-.gallery-banner p{max-width:620px;margin:24px auto 0;color:#E2E8F0;font-size:17px;line-height:1.8}
+.gallery-banner p{max-width:620px;margin:24px auto 0;color:#fff;font-size:21px;line-height:1.6}
 .gallery-hero-line{width:65px;height:3px;background:var(--gold);border-radius:10px;margin:28px auto 0}
-.gallery-category-section{background:#fff;padding:10px 30px 45px}
-.gallery-category-inner{max-width:1250px;margin:0 auto;display:flex;justify-content:center;flex-wrap:wrap;gap:11px}
-.gallery-filter-btn{padding:11px 23px;border-radius:30px;border:1px solid #E2E8F0;background:#fff;color:#64748B;font-size:14px;font-weight:500;cursor:pointer;transition:all .3s}
-.gallery-filter-btn:hover{color:var(--blue);border-color:var(--blue);transform:translateY(-2px)}
-.gallery-filter-btn.active{color:#fff;background:var(--blue);border-color:var(--blue);box-shadow:0 7px 18px rgba(14,83,215,.2)}
-.album-collection,.album-photo-section{background:#F8FAFE;padding:40px 35px 100px}
-.album-photo-section{min-height:500px;padding-top:55px;scroll-margin-top:30px}
+.album-collection,.album-photo-section{background:#F8FAFE;padding:55px 35px 100px}
+.album-photo-section{min-height:500px;scroll-margin-top:30px}
 .album-collection-inner,.album-photo-inner{max-width:1400px;margin:0 auto}
 .album-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:38px}
 .album-heading-label,.album-open-heading span{display:block;color:var(--gold);font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;margin-bottom:10px}
-.album-heading h2{font-size:clamp(34px,3.6vw,46px);color:var(--navy);margin:0}
-.album-heading p,.album-open-heading p{color:#8491A5;font-size:15px;margin:10px 0 0}
+.album-heading h2{font-size:clamp(36px,3.6vw,48px);color:var(--navy);margin:0}
+.album-heading p,.album-open-heading p{color:#000;font-size:20px;margin:10px 0 0}
 .album-total{color:var(--blue);font-size:13px;font-weight:600;white-space:nowrap}
 .album-editorial-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:start}
 .album-card{grid-column:span 4;min-width:0;background:#fff;border:1px solid transparent;border-radius:5px;overflow:hidden;cursor:pointer;padding:0;text-align:left;box-shadow:0 8px 30px rgba(13,43,89,.07);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .4s,border-color .3s}
@@ -96,7 +88,7 @@ const styles = `
 .album-card-info{display:block;position:relative;padding:20px 21px 22px}
 .album-card-info::before{content:'';position:absolute;left:21px;top:0;width:38px;height:3px;background:var(--gold)}
 .album-card-category{display:block;color:var(--blue);font-size:11px;font-weight:600;letter-spacing:.17em;text-transform:uppercase;margin-bottom:9px}
-.album-card-title{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--navy);font-family:'Cormorant Garamond',Georgia,serif;font-size:25px;font-weight:600}
+.album-card-title{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--navy);font-size:27px}
 .album-card-arrow{flex-shrink:0;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#F0F5FF;color:var(--blue);font-family:'Jost',system-ui,sans-serif;font-size:18px;transition:all .3s}
 .album-card:hover .album-card-arrow{color:#fff;background:var(--blue);transform:translateX(4px)}
 .album-back-btn{background:#fff;color:var(--blue);border:1px solid #DCE6F5;border-radius:30px;padding:11px 20px;font-size:14px;font-weight:600;cursor:pointer;transition:all .3s;margin-bottom:35px}
@@ -112,7 +104,6 @@ const styles = `
 .album-photo-item::after{content:'VIEW PHOTO ↗';position:absolute;left:17px;bottom:17px;color:#fff;background:rgba(14,83,215,.9);border-radius:30px;padding:9px 14px;font-size:11px;font-weight:600;opacity:0;transform:translateY(8px);transition:all .3s}
 .album-photo-item:hover::after{opacity:1;transform:none}
 .album-photo-item:focus-visible,.album-card:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
-.gallery-empty{padding:90px 20px;text-align:center;color:#8491A5;background:#fff;border-radius:12px}
 .gallery-viewer{position:fixed;inset:0;z-index:99999;background:rgba(7,20,43,.97);display:flex;align-items:center;justify-content:center;animation:viewerFade .35s}
 .gallery-viewer-stage{width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:0 95px}
 .gallery-viewer-img{max-width:100%;max-height:85vh;object-fit:contain;border-radius:8px;user-select:none;animation:viewerOpen .4s}
@@ -125,7 +116,7 @@ const styles = `
 .gallery-viewer-close,.gallery-viewer-nav{position:absolute;z-index:5;display:flex;align-items:center;justify-content:center;border-radius:50%;color:#fff;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);cursor:pointer;transition:all .25s}
 .gallery-viewer-close{top:25px;right:25px;width:48px;height:48px;font-size:21px}
 .gallery-viewer-nav{top:50%;transform:translateY(-50%);width:52px;height:52px;font-size:30px}
-.gallery-viewer-close:hover,.gallery-viewer-nav:hover{background:var(--blue,#0E53D7)}
+.gallery-viewer-close:hover,.gallery-viewer-nav:hover{background:#0E53D7}
 .gallery-viewer-nav-prev{left:25px}
 .gallery-viewer-nav-next{right:25px}
 .gallery-viewer-counter,.gallery-viewer-caption{position:absolute;left:50%;transform:translateX(-50%);font-size:13px}
@@ -154,9 +145,7 @@ const styles = `
 @media(max-width:600px){
 .gallery-banner{padding:145px 20px 65px}
 .gallery-hero-content{padding-top:0}
-.gallery-banner p{font-size:15px}
-.gallery-category-section{padding:5px 15px 30px}
-.gallery-filter-btn{padding:9px 15px;font-size:12px}
+.gallery-banner p{font-size:18px}
 .album-collection,.album-photo-section{padding:35px 16px 65px}
 .album-heading{display:block}
 .album-editorial-grid,.album-photo-grid{grid-template-columns:1fr}
@@ -187,8 +176,8 @@ const ALBUMS = (() => {
   return Object.values(groups)
 })()
 
-export default function Gallery({ navigate }: Props) {
-  const [filter, setFilter] = useState('All')
+// The parent still passes `navigate`, so the Props type is kept.
+export default function Gallery(_props: Props) {
   const [activeAlbum, setActiveAlbum] = useState<string | null>(null)
   const [viewerIndex, setViewerIndex] = useState(0)
   const [slideDir, setSlideDir] = useState(1)
@@ -199,7 +188,6 @@ export default function Gallery({ navigate }: Props) {
   })
   const pageRef = useRef<HTMLDivElement>(null)
 
-  const visibleAlbums = ALBUMS.filter(a => filter === 'All' || a.category === filter)
   const currentAlbum = ALBUMS.find(a => a.id === activeAlbum)
   const currentImages = currentAlbum?.images || []
 
@@ -256,13 +244,12 @@ export default function Gallery({ navigate }: Props) {
     const side = (i: number) => (i % 2 === 0 ? 'left' : 'right')
 
     animate('.gallery-hero-content > *', up, i => i * 0.2)
-    animate('.gallery-filter-btn', up, i => i * 0.1)
     animate('.album-heading > div > *, .album-total', up, i => i * 0.15)
-    animate('.album-open-heading > *, .album-back-btn, .gallery-empty', up, i => i * 0.15)
+    animate('.album-open-heading > *, .album-back-btn', up, i => i * 0.15)
     animate('.album-card, .album-photo-item', side, i => (i % 3) * 0.2)
 
     return () => observer.disconnect()
-  }, [filter, activeAlbum])
+  }, [activeAlbum])
 
   useEffect(() => {
     if (!isViewerOpen) return
@@ -295,22 +282,6 @@ export default function Gallery({ navigate }: Props) {
         </div>
       </section>
 
-      <section className="gallery-category-section" data-header-theme="light">
-        <div className="gallery-category-inner">
-          {CATEGORIES.map(c => (
-            <button
-              key={c}
-              type="button"
-              className={`gallery-filter-btn ${filter === c ? 'active' : ''}`}
-              onClick={() => { setFilter(c); setActiveAlbum(null) }}
-              aria-pressed={filter === c}
-            >
-              {c}
-            </button>
-          ))}
-        </div>
-      </section>
-
       {!activeAlbum && (
         <section className="album-collection" data-header-theme="light">
           <div className="album-collection-inner">
@@ -320,39 +291,32 @@ export default function Gallery({ navigate }: Props) {
                 <h2>Explore Our Albums</h2>
                 <p>Select an album to discover its photographs.</p>
               </div>
-              <span className="album-total">{visibleAlbums.length} ALBUMS</span>
+              <span className="album-total">{ALBUMS.length} ALBUMS</span>
             </div>
 
-            {visibleAlbums.length > 0 ? (
-              <div className="album-editorial-grid">
-                {visibleAlbums.map(album => (
-                  <button
-                    type="button"
-                    key={album.id}
-                    className="album-card"
-                    onClick={() => openAlbum(album.id)}
-                    aria-label={`Open ${album.title} album with ${album.images.length} photos`}
-                  >
-                    <div className="album-card-image">
-                      <img src={album.images[0].id} alt={album.images[0].alt} loading="lazy" decoding="async" />
-                      <span className="album-photo-count">{album.images.length} PHOTOS</span>
-                    </div>
-                    <div className="album-card-info">
-                      <span className="album-card-category">{album.category}</span>
-                      <span className="album-card-title">
-                        {album.title}
-                        <span className="album-card-arrow">→</span>
-                      </span>
-                    </div>
-                  </button>
-                ))}
-              </div>
-            ) : (
-              <div className="gallery-empty">
-                <h3>No albums available</h3>
-                <p>There are no photographs in this category yet.</p>
-              </div>
-            )}
+            <div className="album-editorial-grid">
+              {ALBUMS.map(album => (
+                <button
+                  type="button"
+                  key={album.id}
+                  className="album-card"
+                  onClick={() => openAlbum(album.id)}
+                  aria-label={`Open ${album.title} album with ${album.images.length} photos`}
+                >
+                  <div className="album-card-image">
+                    <img src={album.images[0].id} alt={album.images[0].alt} loading="lazy" decoding="async" />
+                    <span className="album-photo-count">{album.images.length} PHOTOS</span>
+                  </div>
+                  <div className="album-card-info">
+                    <span className="album-card-category">{album.category}</span>
+                    <span className="album-card-title">
+                      {album.title}
+                      <span className="album-card-arrow">→</span>
+                    </span>
+                  </div>
+                </button>
+              ))}
+            </div>
           </div>
         </section>
       )}

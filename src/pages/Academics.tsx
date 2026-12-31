@@ -199,6 +199,35 @@ const styles = `
   text-justify: inter-word;
   text-align-last: left;
 }
+  /* Cormorant Garamond for headings and text */
+.cr-page h1, .cr-page h2, .cr-page h3,
+.cr-page p, .cr-page li, .cr-page summary {
+  font-family: 'Cormorant Garamond', serif;
+  font-variant-numeric: lining-nums;
+}
+
+/* Text sizes */
+.cr-page p, .cr-page .cr-card li, .cr-page .cr-faq details {
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+/* Black text on light backgrounds */
+.cr-page .cr-head p,
+.cr-page .cr-card li,
+.cr-page .cr-faq details p {
+  color: #000000;
+}
+
+/* Keep text light on the blue areas */
+.cr-page .cr-hero p { color: #ffffff; font-size: 21px; }
+.cr-page .cr-cta p { color: #ffffff; }
+
+@media (max-width: 480px) {
+  .cr-page p, .cr-page .cr-card li, .cr-page .cr-faq details,
+  .cr-page .cr-hero p { font-size: 17px; }
+}   
 `
 
 export default function Courses({ navigate }: Props) {

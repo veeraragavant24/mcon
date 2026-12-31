@@ -97,7 +97,7 @@ export default function Management() {
 
         .mgmt {
           --gold: #DDB65E; --gold-light: #F5DEA0; --navy: #101A35;
-          min-height: 100vh; padding: 115px 0 90px; overflow: hidden; color: var(--navy);
+          min-height: 100vh;padding: 160px 0 90px; overflow: hidden; color: var(--navy);
           font-family: 'Jost', sans-serif;
           background:
             radial-gradient(circle at 10% 15%, rgba(41,75,155,.08), transparent 30%),
@@ -208,7 +208,7 @@ export default function Management() {
           .mgmt-card:last-child { grid-column: 1 / -1; width: min(100%, 390px); justify-self: center; }
         }
         @media (max-width: 650px) {
-          .mgmt { padding: 95px 0 65px; }
+          .mgmt { padding: 130px 0 65px; }   /* was 95px 0 65px */
           .mgmt-grid { grid-template-columns: minmax(0, 1fr); max-width: 350px; gap: 100px; margin-top: 105px; }
           .mgmt-card, .mgmt-card:last-child { width: 100%; grid-column: auto; padding: 0 18px 28px; }
           .mgmt-photo { width: 180px; }
@@ -225,6 +225,35 @@ export default function Management() {
           .mgmt-card:hover, .mgmt-close:hover { transform: none; }
           .mgmt-popup[open], .mgmt-popup[open] * { animation: none !important; }
         }
+          
+/* Cormorant Garamond for headings and paragraphs */
+.mgmt h1, .mgmt h2, .mgmt h3, .mgmt p {
+  font-family: 'Cormorant Garamond', serif !important;
+  font-variant-numeric: lining-nums;
+  letter-spacing: normal;
+}
+
+/* Heading sizes */
+.mgmt .mgmt-heading h1 { font-size: clamp(38px, 5vw, 56px); }
+.mgmt .mgmt-card h2,
+.mgmt .mgmt-popup-image h2 { font-size: 27px; }
+.mgmt .mgmt-popup-content h3 { font-size: 32px; }
+
+/* Paragraph sizes */
+.mgmt .mgmt-subtitle,
+.mgmt .mgmt-about { font-size: 19px; font-weight: 600; line-height: 1.6; }
+.mgmt .mgmt-details { font-size: 18px; font-weight: 600; }
+
+/* Black paragraphs on light backgrounds */
+.mgmt .mgmt-subtitle,
+.mgmt .mgmt-about { color: #000000; }
+/* Justify the About paragraph */
+.mgmt .mgmt-about {
+  text-align: justify;
+  text-align-last: left;
+  text-justify: inter-word;
+  hyphens: auto;
+}
       `}</style>
 
       <header className="mgmt-heading">

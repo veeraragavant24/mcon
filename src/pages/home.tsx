@@ -24,6 +24,7 @@ ClipboardCheck,
 ChartNoAxesCombined,
 Microscope,
 Dna,
+
 } from 'lucide-react';
 import Reveal from '@/components/Reveal';
 import CountUp from '@/components/CountUp';
@@ -42,17 +43,9 @@ import {
   graduationImage,
 } from '@/lib/content';
 import Hero from '@/components/Hero';
-type Page =
-  | 'home'
-  | 'about'
-  | 'courses'
-  | 'departments'
-  | 'gallery'
-  | 'contact'
-  | 'management'
-  | 'principal';
+import type { Page } from "../App";
 
-interface HomeSectionsProps {
+interface HomeProps {
   navigate: (page: Page) => void;
 }
 
@@ -88,7 +81,7 @@ const PROGRAMS = [
 
 /* ---------- 1. Introduction split ---------- */
 
-function Introduction() {
+function Introduction({ navigate }: HomeProps) {
   return (
     <section
       id="intro"
@@ -137,11 +130,9 @@ function Introduction() {
 
           {/* HEADING */}
           <h2 className="font-display text-3xl font-semibold leading-tight text-navy sm:text-4xl">
-            Where Compassion
+            Where Compassion Meets
             <br />
-            Meets Clinical
-            <br />
-            Excellence
+           Clinical Excellence
           </h2>
 {/* DESCRIPTION */}
 <p className="text-justify [text-align-last:left] [text-justify:inter-word] leading-relaxed text-navy/70">
@@ -159,12 +150,16 @@ function Introduction() {
 </p>
 
           {/* BUTTON */}
-          <div className="flex flex-wrap gap-4 pt-2">
-            <a href="#about" className="btn-navy">
-              Discover More
-              <ArrowRight className="h-4 w-4" />
-            </a>
-          </div>
+<div className="flex flex-wrap gap-4 pt-2">
+  <button
+    type="button"
+    onClick={() => navigate("about")}
+    className="btn-navy"
+  >
+    Discover More
+    <ArrowRight className="h-4 w-4" />
+  </button>
+</div>
 
         </Reveal>
 
@@ -197,7 +192,7 @@ function WhyChoose() {
                     <Icon className="h-6 w-6" strokeWidth={1.7} />
                   </span>
                   <h3 className="mb-2 font-display text-xl font-semibold text-navy">{item.title}</h3>
-                  <p className="text-justify [text-align-last:left] [text-justify:inter-word] text-sm leading-relaxed text-navy/65">
+<p className="why-text text-justify text-black">
   {item.description}
 </p>
                 </div>
@@ -722,7 +717,7 @@ function ResearchInnovation() {
                   {card.highlight}
                 </p>
 
-                <p className="mt-4 text-justify [text-align-last:left] [text-justify:inter-word] text-[15px] leading-7 text-[#526078]">
+  <p className="mt-4 text-justify [text-align-last:left] [text-justify:inter-word] text-sm sm:text-base lg:text-lg leading-[1.7] text-black">
   {card.description}
 </p>
 
@@ -1341,40 +1336,62 @@ function AdmissionsCTA() {
 const fontStyles = `
   @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@400;500;600;700&display=swap');
   .home-page { font-family: 'Jost', sans-serif; }
-  .home-page h1, .home-page h2, .home-page h3, .home-page .font-display {
+  .home-page h1, .home-page h2, .home-page h3, .home-page .font-display,
+  .home-page p, .home-page p * {
     font-family: 'Cormorant Garamond', serif !important;
     font-variant-numeric: lining-nums;
     letter-spacing: normal !important;
   }
   .home-page h2, .home-page h3 { font-weight: 600 !important; }
+
+  .home-page p:is(.leading-relaxed, .leading-7, .leading-8) {
+    font-weight: 500;
+    font-size: 18px !important;
+    line-height: 1.6;
+  }
+    
+    
+  .home-page [data-header-theme="light"] p:is(.leading-relaxed, .leading-7, .leading-8) {
+    color: #000000 !important;
+  }
+
+  @media (min-width: 640px) {
+    .home-page p:is(.leading-relaxed, .leading-7, .leading-8) { font-size: 20px !important; }
+  }
+    @media (min-width: 1024px) {
+  .home-page #why p.why-text {
+    font-size: 17px !important;
+    line-height: 1.6 !important;
+   
+  }
+}
 `;
 
 
-export default function HomeSections({ navigate }: HomeSectionsProps) {
+export default function Home({ navigate }: HomeProps) {
   return (
-        <main className="home-page">
+    <main className="home-page">
       <style>{fontStyles}</style>
-      
+
       <Hero />
 
-      <Introduction />
+      <Introduction navigate={navigate} />
+      <NewsEvents />
       <WhyChoose />
       <Stats />
-      <NewsEvents />
+      
 
       {/* Programme cards navigate to Academic page */}
-      <Programmes navigate={navigate} />
+      
 
       {/* Department cards navigate to Departments page */}
-      <Departments navigate={navigate} />
+     
 
       <ResearchInnovation />
       <ClinicalTraining />
-      <AlumniStories />
+     
 
       <AdmissionsCTA />
-      
     </main>
   );
 }
-

@@ -288,7 +288,7 @@ function NewsEvents() {
             <span className="h-px w-12 bg-[#D6B568]" />
           </div>
 
-          <h2 className="font-serif text-4xl font-bold tracking-tight text-[#071A36] sm:text-5xl lg:text-6xl">
+          <h2 className="font-serif text-2xl font-bold tracking-tight text-[#071A36] sm:text-4xl lg:text-5xl">
             News &amp; Events
           </h2>
 

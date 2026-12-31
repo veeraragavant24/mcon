@@ -18,9 +18,16 @@ export default function FloatingActions({
   );
 
   return (
-<div className="fixed inset-x-0 top-0 z-[60] w-full min-h-10 bg-[#063DAC] shadow-md">
-        <div className="mx-auto flex min-h-10 w-full max-w-[1600px] items-center justify-center px-2 sm:justify-end sm:px-5 md:px-8 lg:px-12 xl:px-16">
-
+    <div
+      className="
+        fixed top-0 left-0 right-0 z-[110]
+        w-full min-h-10
+        bg-gradient-to-r from-[#071A36] via-[#0B2F69] to-[#071A36]
+        border-b border-[#D6B568]/40
+        shadow-md
+      "
+    >
+      <div className="mx-auto flex min-h-10 w-full max-w-[1600px] items-center justify-center px-2 sm:justify-end sm:px-5 md:px-8 lg:px-12 xl:px-16">
         <div className="flex w-full items-center justify-center gap-7 sm:w-auto sm:justify-end sm:gap-4 md:gap-6 lg:gap-8 xl:gap-10">
 
           {contactActions.map((a) => (
@@ -38,14 +45,14 @@ export default function FloatingActions({
               className="
                 flex min-w-0 shrink-0 items-center justify-center
                 gap-1 whitespace-nowrap
-                text-[10px] font-semibold text-white
+                text-[10px] font-semibold text-[#F0DDAA]
                 transition-colors duration-300
-                hover:text-[#F0DDAA]
+                hover:text-white
                 sm:gap-1.5 sm:text-xs
                 md:gap-2
               "
             >
-              <span className="flex shrink-0 items-center justify-center text-[#F0DDAA] [&>svg]:h-4 [&>svg]:w-4 sm:[&>svg]:h-[18px] sm:[&>svg]:w-[18px]">
+              <span className="flex shrink-0 items-center justify-center text-[#D6B568] [&>svg]:h-4 [&>svg]:w-4 sm:[&>svg]:h-[18px] sm:[&>svg]:w-[18px]">
                 {a.icon}
               </span>
 

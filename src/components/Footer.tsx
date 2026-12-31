@@ -62,9 +62,9 @@ export default function Footer({ navigate }: FooterProps) {
 
   return (
     <footer
-      data-header-theme="dark"
-      className="relative overflow-hidden bg-navy-deep text-lavender"
-    >
+  data-header-theme="dark"
+  className="site-footer relative overflow-hidden bg-navy-deep text-lavender"
+>
       {/* Decorative top gradient */}
       <div
         className="absolute left-0 right-0 top-0 h-px"
@@ -341,3 +341,19 @@ className="h-full w-full scale-125 object-contain"  />
     </footer>
   );
 }
+<style>{`
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&display=swap');
+
+  .site-footer,
+  .site-footer h3, .site-footer p, .site-footer a,
+  .site-footer button, .site-footer input,
+  .site-footer span, .site-footer .font-display {
+    font-family: 'Cormorant Garamond', serif;
+    font-variant-numeric: lining-nums;
+  }
+
+  /* Larger sizes, because this font looks small */
+  .site-footer .text-sm { font-size: 18px; font-weight: 600; }
+  .site-footer .text-xs { font-size: 15px; font-weight: 700; }
+  .site-footer .text-xl { font-size: 25px; }
+`}</style>

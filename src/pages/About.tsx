@@ -1347,6 +1347,44 @@ export default function About({ navigate = () => {} }: AboutProps) {
   font-weight: 600;
   letter-spacing: 3px;
 }
+  /* Cormorant Garamond for headings and paragraphs */
+.about-page h1,
+.about-page h2,
+.about-page h3,
+.about-page p,
+.about-page p * {
+  font-family: 'Cormorant Garamond', serif !important;
+  font-variant-numeric: lining-nums;
+  letter-spacing: normal !important;
+}
+
+/* Heading sizes */
+.about-page .about-hero h1 { font-size: clamp(42px, 6vw, 64px); }
+.about-page .about-section-heading h2,
+.about-page .about-campus h2 { font-size: clamp(36px, 5vw, 56px); }
+.about-page .about-vm-card h3 { font-size: 32px; }
+.about-page .about-timeline-content h3 { font-size: 24px; }
+
+/* Paragraph size */
+.about-page p {
+  font-size: 18px !important;
+  font-weight: 500;
+  line-height: 1.6 !important;
+}
+
+/* Smaller text inside the flip cards so it fits */
+.about-page .about-achievement-back p { font-size: 14px !important; }
+
+@media (max-width: 480px) {
+  .about-page .about-achievement-back p { font-size: 12px !important; }
+}
+
+/* Black paragraphs on light backgrounds */
+.about-page .about-vision p,
+.about-page .about-achievements .about-section-heading p,
+.about-page .about-timeline-content p {
+  color: #000000 !important;
+}
       `}</style>
 
       {/* HERO */}
