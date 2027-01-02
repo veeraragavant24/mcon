@@ -51,7 +51,6 @@ export default function Header({
     setOpenSub(null);
   };
 
-  // Lock page scrolling while mobile menu is open
   useEffect(() => {
     if (!drawerOpen) return;
 
@@ -65,13 +64,14 @@ export default function Header({
       if (event.key === "Escape") closeDrawer();
     };
 
+    const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
     desktop.addEventListener("change", handleScreenChange);
     window.addEventListener("keydown", handleKey);
 
     return () => {
-      document.body.style.overflow = "";
+      document.body.style.overflow = previousOverflow;
       desktop.removeEventListener("change", handleScreenChange);
       window.removeEventListener("keydown", handleKey);
     };
@@ -92,10 +92,7 @@ export default function Header({
   return (
     <>
       <style>{`
-        /* Luxury navy and blue gradient header */
-
         .header-luxury-bg {
-         
           isolation: isolate;
           background:
             radial-gradient(
@@ -110,12 +107,9 @@ export default function Header({
               #0b48ad 65%,
               #071a36 100%
             );
-        
           box-shadow: 0 8px 24px rgba(7, 26, 54, 0.3);
           overflow: visible;
         }
-
-        /* Diagonal blue light streaks */
 
         .header-luxury-bg::before {
           content: "";
@@ -134,134 +128,124 @@ export default function Header({
           );
         }
 
-     /* Premium Luxury Gold Ribbon */
+        .premium-divider {
+          position: relative;
+          width: clamp(125px, 14vw, 200px);
+          height: 5px;
+          margin: 12px auto 0;
+          border-radius: 999px;
+          background: linear-gradient(
+            90deg,
+            #6b4a00 0%,
+            #b8860b 10%,
+            #ffd54f 25%,
+            #fff3b0 50%,
+            #ffd54f 75%,
+            #b8860b 90%,
+            #6b4a00 100%
+          );
+          box-shadow:
+            0 1px 0 rgba(255,255,255,.7) inset,
+            0 -1px 0 rgba(0,0,0,.25) inset,
+            0 0 10px rgba(255,215,0,.45),
+            0 0 20px rgba(255,215,0,.25);
+          overflow: visible;
+        }
 
-.premium-divider {
-  position: relative;
-  width: 200px;
-  height: 5px;
-  margin: 12px auto 0;
-  border-radius: 999px;
+        .premium-divider::before {
+          content: "";
+          position: absolute;
+          top: 0;
+          left: -60%;
+          width: 30%;
+          height: 100%;
+          background: linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,.9),
+            transparent
+          );
+          transform: skewX(-25deg);
+          animation: goldShine 3.5s infinite;
+        }
 
-  background: linear-gradient(
-    90deg,
-    #6b4a00 0%,
-    #b8860b 10%,
-    #ffd54f 25%,
-    #fff3b0 50%,
-    #ffd54f 75%,
-    #b8860b 90%,
-    #6b4a00 100%
-  );
+        .premium-divider::after {
+          content: "";
+          position: absolute;
+          left: 50%;
+          top: 50%;
+          width: 15px;
+          height: 15px;
+          transform: translate(-50%,-50%) rotate(45deg);
+          background: linear-gradient(
+            135deg,
+            #fff9d6,
+            #ffd54f,
+            #b8860b
+          );
+          border: 1px solid rgba(255,255,255,.7);
+          box-shadow:
+            0 0 8px rgba(255,215,0,.8),
+            0 0 16px rgba(255,215,0,.45);
+        }
 
-  box-shadow:
-    0 1px 0 rgba(255,255,255,.7) inset,
-    0 -1px 0 rgba(0,0,0,.25) inset,
-    0 0 10px rgba(255,215,0,.45),
-    0 0 20px rgba(255,215,0,.25);
+        @keyframes goldShine {
+          from { left: -50%; }
+          to { left: 113%; }
+        }
 
-  overflow: visible;
-}
+        .premium-divider::before {
+          animation-name: goldShineMobile;
+        }
 
-/* Metallic shine animation */
+        @keyframes goldShineMobile {
+          from { left: -20%; }
+          to { left: 90%; }
+        }
 
-.premium-divider::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -60%;
-  width: 30%;
-  height: 100%;
+        @media (min-width: 640px) {
+          .premium-divider::before {
+            animation-name: goldShineTablet;
+          }
+        }
 
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255,255,255,.9),
-    transparent
-  );
+        @keyframes goldShineTablet {
+          from { left: -30%; }
+          to { left: 108%; }
+        }
 
-  transform: skewX(-25deg);
-  animation: goldShine 3.5s infinite;
-}
+        @media (min-width: 1024px) {
+          .premium-divider::before {
+            animation-name: goldShineLaptop;
+          }
+        }
 
-/* Center diamond */
+        @keyframes goldShineLaptop {
+          from { left: -20%; }
+          to { left: 80%; }
+        }
 
-.premium-divider::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 15px;
-  height: 15px;
+        @media (min-width: 1280px) {
+          .premium-divider::before {
+            animation-name: goldShineDesktop;
+          }
+        }
 
-  transform: translate(-50%,-50%) rotate(45deg);
+        @keyframes goldShineDesktop {
+          from { left: -50%; }
+          to { left: 100%; }
+        }
 
-  background: linear-gradient(
-    135deg,
-    #fff9d6,
-    #ffd54f,
-    #b8860b
-  );
+        @media (min-width: 1536px) {
+          .premium-divider::before {
+            animation-name: goldShineLarge;
+          }
+        }
 
-  border: 1px solid rgba(255,255,255,.7);
-
-  box-shadow:
-    0 0 8px rgba(255,215,0,.8),
-    0 0 16px rgba(255,215,0,.45);
-}
-
-@keyframes goldShine {
-  from {
-    left: -50%;
-  }
-  to {
-    left: 113%;
-  }
-}
-/* Phones */
-.premium-divider::before { animation-name: goldShineMobile; }
-@keyframes goldShineMobile {
-  from { left: -20%; }
-  to   { left: 90%; }
-}
-
-/* Small tablets */
-@media (min-width: 640px) {
-  .premium-divider::before { animation-name: goldShineTablet; }
-}
-@keyframes goldShineTablet {
-  from { left: -30%; }
-  to   { left: 108%; }
-}
-
-/* Small laptops */
-@media (min-width: 1024px) {
-  .premium-divider::before { animation-name: goldShineLaptop; }
-}
-@keyframes goldShineLaptop {
-  from { left: -20%; }
-  to   { left: 80%; }
-}
-
-/* Desktops */
-@media (min-width: 1280px) {
-  .premium-divider::before { animation-name: goldShineDesktop; }
-}
-@keyframes goldShineDesktop {
-  from { left: -50%; }
-  to   { left: 100%; }
-}
-
-/* Large screens */
-@media (min-width: 1536px) {
-  .premium-divider::before { animation-name: goldShineLarge; }
-}
-@keyframes goldShineLarge {
-  from { left: -50%; }
-  to   { left: 113%; }
-}
-
-        /* Navigation hover underline */
+        @keyframes goldShineLarge {
+          from { left: -50%; }
+          to { left: 113%; }
+        }
 
         .nav-link {
           position: relative;
@@ -292,14 +276,17 @@ export default function Header({
           .nav-link::after {
             transition: none;
           }
+
+          .premium-divider::before {
+            animation: none;
+          }
         }
       `}</style>
 
       {/* Main Header */}
-<header
-  className="header-luxury-bg fixed top-10 inset-x-0 w-full z-50 transition-all duration-500"
->
-        <div className="container-x flex h-16 items-center justify-between gap-2 sm:h-20 sm:gap-4 lg:gap-3 xl:gap-4">
+
+      <header className="header-luxury-bg fixed inset-x-0 top-10 z-50 w-full transition-all duration-500">
+        <div className="container-x mx-auto flex h-16 w-full items-center justify-between gap-2 px-3 sm:h-20 sm:gap-4 sm:px-5 lg:!max-w-[1600px] lg:gap-5 lg:px-8 xl:gap-6 xl:px-10 2xl:px-12">
 
           {/* College Logo and Title */}
 
@@ -310,10 +297,10 @@ export default function Header({
               navigate("home");
               closeDrawer();
             }}
-            className="flex min-w-0 items-center gap-2 sm:gap-3"
+            className="flex min-w-0 shrink items-center gap-2 sm:gap-3 lg:gap-3 xl:gap-4"
             aria-label={`${college.name} home`}
           >
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white shadow-md ring-2 ring-gold/70 min-[360px]:h-12 min-[360px]:w-12 sm:h-16 sm:w-16 lg:h-12 lg:w-12 xl:h-14 xl:w-14 2xl:h-16 2xl:w-16">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white shadow-md ring-2 ring-gold/70 min-[360px]:h-12 min-[360px]:w-12 sm:h-16 sm:w-16 lg:h-14 lg:w-14 xl:h-16 xl:w-16">
               <img
                 src="/logos/mdch-logo (1).png"
                 alt="Madha College of Nursing logo"
@@ -322,37 +309,30 @@ export default function Header({
             </div>
 
             <span className="min-w-0 leading-tight">
-              <span className="block whitespace-nowrap font-display text-[13px] font-semibold uppercase leading-tight text-white min-[360px]:text-[15px] min-[420px]:text-[17px] sm:text-[20px] md:text-[23px] lg:text-base xl:text-[20px] 2xl:text-[25px]">
-  Madha College of Nursing
-</span>
+              <span className="block whitespace-nowrap font-display text-[11px] font-semibold uppercase leading-tight text-white min-[360px]:text-[13px] min-[420px]:text-[15px] sm:text-[20px] md:text-[23px] lg:text-[19px] xl:text-[21px] 2xl:text-[25px]">
+                Madha College of Nursing
+              </span>
 
-             <span
-  className="premium-divider block"
-  aria-hidden="true"
-/>
+              <span
+                className="premium-divider block"
+                aria-hidden="true"
+              />
             </span>
           </a>
 
           {/* Desktop Navigation */}
 
           <nav
-            className="hidden shrink-0 items-center gap-3 lg:flex xl:gap-5 2xl:gap-7"
+            className="ml-auto hidden shrink-0 items-center gap-2 lg:ml-auto lg:gap-4 xl:gap-5 2xl:gap-7 lg:flex"
             aria-label="Primary"
           >
             {navItems.map((item) => (
-              <div
-                key={item.label}
-                className="group relative"
-              >
+              <div key={item.label} className="group relative">
                 <a
                   href={item.href}
-                  onClick={(event) =>
-                    handleNavigation(event, item)
-                  }
-                  className="nav-link flex items-center gap-1 whitespace-nowrap py-2 text-[13px] font-medium text-white transition-colors duration-300 hover:text-gold xl:text-sm"
-                  aria-haspopup={
-                    item.children ? "true" : undefined
-                  }
+                  onClick={(event) => handleNavigation(event, item)}
+                  className="nav-link flex items-center gap-1 whitespace-nowrap py-2 text-[10px] font-medium text-white transition-colors duration-300 hover:text-gold xl:text-sm"
+                  aria-haspopup={item.children ? "true" : undefined}
                 >
                   {item.label}
 
@@ -361,8 +341,6 @@ export default function Header({
                   )}
                 </a>
 
-                {/* Dropdown Menu */}
-
                 {item.children && (
                   <div className="invisible absolute left-1/2 top-full z-10 w-56 -translate-x-1/2 translate-y-2 pt-3 opacity-0 transition-all duration-300 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
                     <ul className="overflow-hidden rounded-2xl border border-gold/25 bg-navy py-2 shadow-card">
@@ -370,9 +348,7 @@ export default function Header({
                         <li key={child.label}>
                           <a
                             href={child.href}
-                            onClick={(event) =>
-                              handleNavigation(event, child)
-                            }
+                            onClick={(event) => handleNavigation(event, child)}
                             className="block px-5 py-2.5 text-sm text-lavender transition-colors hover:bg-royal/40 hover:text-gold"
                           >
                             {child.label}
@@ -388,11 +364,11 @@ export default function Header({
 
           {/* Apply Now and Mobile Menu */}
 
-          <div className="flex shrink-0 items-center gap-3">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3 lg:ml-5 xl:ml-6">
             <button
               type="button"
               onClick={onApplyNow}
-              className="btn-gold hidden whitespace-nowrap !px-5 !py-2.5 md:inline-flex lg:!px-3.5 lg:!py-2 lg:!text-xs xl:!px-5 xl:!py-2.5 xl:!text-sm 2xl:!px-6"
+              className="btn-gold hidden whitespace-nowrap !px-3 !py-2 text-xs md:inline-flex lg:!px-4 lg:!py-2.5 lg:!text-sm xl:!px-5 2xl:!px-6"
             >
               Apply Now
             </button>
@@ -418,16 +394,12 @@ export default function Header({
         }`}
         aria-hidden={!drawerOpen}
       >
-        {/* Background Overlay */}
-
         <div
           className={`absolute inset-0 bg-navy-deep/70 backdrop-blur-sm transition-opacity duration-300 ${
             drawerOpen ? "opacity-100" : "opacity-0"
           }`}
           onClick={closeDrawer}
         />
-
-        {/* Drawer */}
 
         <aside
           role="dialog"
@@ -437,8 +409,6 @@ export default function Header({
             drawerOpen ? "translate-x-0" : "translate-x-full"
           }`}
         >
-          {/* Drawer Header */}
-
           <div className="flex items-center justify-between border-b border-white/10 px-5 py-3 sm:px-6 sm:py-5">
             <span className="font-display text-lg text-lavender">
               Menu
@@ -454,8 +424,6 @@ export default function Header({
             </button>
           </div>
 
-          {/* Mobile Navigation Links */}
-
           <nav
             className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-4 sm:px-6 sm:py-6"
             aria-label="Mobile"
@@ -469,9 +437,7 @@ export default function Header({
                         type="button"
                         onClick={() =>
                           setOpenSub(
-                            openSub === item.label
-                              ? null
-                              : item.label
+                            openSub === item.label ? null : item.label
                           )
                         }
                         aria-expanded={openSub === item.label}
@@ -481,9 +447,7 @@ export default function Header({
 
                         <ChevronDown
                           className={`h-4 w-4 transition-transform duration-300 ${
-                            openSub === item.label
-                              ? "rotate-180"
-                              : ""
+                            openSub === item.label ? "rotate-180" : ""
                           }`}
                         />
                       </button>
@@ -515,9 +479,7 @@ export default function Header({
                   ) : (
                     <a
                       href={item.href}
-                      onClick={(event) =>
-                        handleNavigation(event, item)
-                      }
+                      onClick={(event) => handleNavigation(event, item)}
                       className="block rounded-xl px-4 py-3 text-base font-medium text-lavender transition-colors hover:bg-white/10 hover:text-gold"
                     >
                       {item.label}
@@ -527,8 +489,6 @@ export default function Header({
               ))}
             </ul>
           </nav>
-
-          {/* Mobile Bottom Actions */}
 
           <div className="space-y-2 border-t border-white/10 px-5 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-4 sm:space-y-3 sm:px-6">
             <button

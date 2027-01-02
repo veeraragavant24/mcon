@@ -116,7 +116,9 @@ const styles = `
 .cr-page{font-family:'Jost',sans-serif;color:#334155;background:#F0F3FE;overflow-x:clip}
 .cr-page *{box-sizing:border-box}
 .cr-page button{font-family:'Jost',sans-serif;cursor:pointer}
-.cr-page h1,.cr-page h2,.cr-page h3{font-family:'Cormorant Garamond',serif;font-weight:600;color:#111B54;line-height:1.15;margin:0}
+.cr-page h1,.cr-page h2,.cr-page h3,.cr-page p,.cr-page li,.cr-page summary{font-family:'Cormorant Garamond',serif;font-variant-numeric:lining-nums}
+.cr-page h1,.cr-page h2,.cr-page h3{margin:0;font-weight:600;color:#111B54;line-height:1.15}
+.cr-page p,.cr-page li,.cr-page details{font-size:19px;font-weight:600;line-height:1.6}
 .cr-wrap{width:min(1200px,calc(100% - 32px));margin:0 auto}
 .cr-hero{position:relative;overflow:hidden;padding:140px 0 55px;text-align:center;background:linear-gradient(135deg,#022186,#04318b 50%,#0f41cc)}
 .cr-hero::before,.cr-hero::after{content:'';position:absolute;width:340px;height:340px;border-radius:50%;filter:blur(90px);pointer-events:none;animation:cr-float 12s ease-in-out infinite alternate}
@@ -124,39 +126,42 @@ const styles = `
 .cr-hero::after{background:rgba(96,145,255,.28);right:-120px;top:-160px}
 .cr-hero .cr-wrap{position:relative;z-index:1}
 .cr-label{color:#f3bd50;font-size:14px;font-weight:600;letter-spacing:3px}
-.cr-hero h1{margin:16px 0;font-size:clamp(38px,5vw,60px);color:#ecf1fa}
-.cr-hero p{max-width:680px;margin:0 auto;color:#C5CEE6;font-size:18px;line-height:1.8}
-.cr-rule{width:55px;height:3px;border-radius:10px;background:#D6B568;margin:0 auto 18px}
-.cr-tabs{position:sticky;top:72px;z-index:30;background:#fff;border-block:1px solid #E5E9F6}
+.cr-page .cr-hero h1{margin:16px 0;font-size:clamp(38px,5vw,60px);color:#ecf1fa}
+.cr-page .cr-hero p{max-width:680px;margin:0 auto;color:#fff;font-size:21px}
+.cr-rule{width:55px;height:3px;margin:0 auto 18px;border-radius:10px;background:#D6B568}
+
+/* Tabs stick just below the contact bar and header */
+.cr-tabs{position:sticky;top:104px;z-index:30;background:#fff;border-block:1px solid #E5E9F6}
 .cr-tabs .cr-wrap{display:flex;overflow-x:auto;scrollbar-width:none}
-.cr-tabs button{flex-shrink:0;padding:17px 26px;border:0;border-bottom:3px solid transparent;background:none;color:#55608C;font-size:15px;font-weight:600;transition:all .3s}
+.cr-tabs button{flex-shrink:0;padding:17px 26px;border:0;border-bottom:3px solid transparent;background:none;color:#55608C;font-size:15px;font-weight:600;transition:color .3s,border-color .3s}
 .cr-tabs button.on,.cr-tabs button:hover{color:#111B54;border-bottom-color:#B8964E}
+@media(min-width:640px){.cr-tabs{top:120px}}
+
 .cr-body{padding:42px 0 38px}
-.cr-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;margin-bottom:32px}
-.cr-head h2{font-size:clamp(30px,3.5vw,42px);margin:8px 0}
-.cr-head p{margin:0;font-size:16px;color:#55608C;line-height:1.7}
-.cr-button{padding:13px 28px;border:1px solid #111B54;border-radius:40px;background:#111B54;color:#fff;font-size:15px;font-weight:600;transition:all .3s}
-.cr-button:hover{transform:translateY(-3px);border-color:#D6B568;box-shadow:0 10px 24px rgba(214,181,104,.35)}
-.cr-button:active{transform:scale(.98)}
+.cr-head{margin-bottom:32px}
+.cr-page .cr-head h2{margin:8px 0;font-size:clamp(30px,3.5vw,42px)}
+.cr-page .cr-head p{margin:0;color:#000}
 .cr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
 .cr-column{display:flex;flex-direction:column;gap:60px;min-width:0}
 .cr-card{padding:28px;background:#fff;border:1px solid #E5E9F6;border-radius:20px;box-shadow:0 6px 24px rgba(17,27,84,.035);transition:transform .3s,box-shadow .3s,border-color .3s}
-.cr-card:hover{transform:translateY(-5px);border-color:#D6B568;box-shadow:0 22px 45px rgba(6,61,172,.16),0 0 24px rgba(13,76,192,.14)}
-.cr-page h3{font-size:25px;margin-bottom:18px}
+.cr-card:hover{transform:translateY(-5px);border-color:#D6B568;box-shadow:0 22px 45px rgba(6,61,172,.16)}
+.cr-page h3{margin-bottom:18px;font-size:25px}
 .cr-card ul{margin:0;padding-left:22px}
-.cr-card li{margin-bottom:11px;font-size:16px;line-height:1.75}
+.cr-card li{margin-bottom:11px;color:#000}
 .cr-card li::marker{color:#B8964E}
+.cr-curriculum-list li{text-align:justify;text-align-last:left}
 .cr-faq{margin-top:22px}
-.cr-faq details{border-top:1px solid #E5E9F6;padding:16px 0;font-size:16px;line-height:1.8}
+.cr-faq details{padding:16px 0;border-top:1px solid #E5E9F6}
 .cr-faq summary{cursor:pointer;color:#111B54;font-weight:600}
-.cr-faq details p{margin:9px 0 0;color:#55608C}
+.cr-page .cr-faq details p{margin:9px 0 0;color:#000}
 .cr-faq details[open] p{animation:cr-up .9s cubic-bezier(.22,1,.36,1)}
 .cr-cta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;margin-top:22px;padding:32px;border-radius:20px;background:linear-gradient(120deg,#111B54,#0D45A9)}
-.cr-page .cr-cta h3{color:#fff;font-size:30px;margin:0}
-.cr-cta p{margin:5px 0 0;color:#E5EDFF;font-size:16px;line-height:1.7}
-.cr-cta .cr-button{background:#fff;color:#111B54;border-color:#B8964E}
+.cr-page .cr-cta h3{margin:0;color:#fff;font-size:30px}
+.cr-page .cr-cta p{margin:5px 0 0;color:#fff}
+.cr-button{padding:13px 28px;border:1px solid #B8964E;border-radius:40px;background:#fff;color:#111B54;font-size:15px;font-weight:600;transition:transform .3s,box-shadow .3s}
+.cr-button:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(214,181,104,.35)}
 
-/* Scroll animations */
+/* Scroll animations (play once) */
 .cr-page [data-anim]{opacity:0}
 .cr-page [data-anim][data-in]{opacity:1;animation-duration:1.8s;animation-timing-function:cubic-bezier(.22,1,.36,1);animation-fill-mode:backwards}
 .cr-page [data-anim="left"][data-in]{animation-name:cr-left}
@@ -173,61 +178,25 @@ const styles = `
 @keyframes cr-float{to{translate:30px -22px}}
 
 @media(max-width:768px){
-.cr-hero{padding:115px 0 40px}
-.cr-hero p{font-size:16px}
+.cr-hero{padding:135px 0 40px}
 .cr-grid{grid-template-columns:1fr;gap:14px}
 .cr-column{gap:14px}
 .cr-card{padding:22px 18px}
 .cr-button{width:100%}
 .cr-cta{padding:26px 22px}
+.cr-curriculum-list li{text-align:left}
 }
 @media(max-width:480px){
 .cr-wrap{width:calc(100% - 28px)}
-.cr-hero{padding:105px 0 34px}
-.cr-hero h1{font-size:34px}
-.cr-hero p{font-size:15px}
+.cr-page .cr-hero h1{font-size:34px}
+.cr-page p,.cr-page li,.cr-page details,.cr-page .cr-hero p{font-size:17px}
 .cr-label{font-size:12px;letter-spacing:2px}
 .cr-page h3{font-size:23px}
-.cr-card li,.cr-faq details{font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){
 .cr-page [data-anim]{opacity:1!important}
 .cr-page *,.cr-page *::before,.cr-page *::after{animation:none!important;transition:none!important}
 }
-.cr-curriculum-list li {
-  text-align: justify;
-  text-justify: inter-word;
-  text-align-last: left;
-}
-  /* Cormorant Garamond for headings and text */
-.cr-page h1, .cr-page h2, .cr-page h3,
-.cr-page p, .cr-page li, .cr-page summary {
-  font-family: 'Cormorant Garamond', serif;
-  font-variant-numeric: lining-nums;
-}
-
-/* Text sizes */
-.cr-page p, .cr-page .cr-card li, .cr-page .cr-faq details {
-  font-size: 19px;
-  font-weight: 600;
-  line-height: 1.6;
-}
-
-/* Black text on light backgrounds */
-.cr-page .cr-head p,
-.cr-page .cr-card li,
-.cr-page .cr-faq details p {
-  color: #000000;
-}
-
-/* Keep text light on the blue areas */
-.cr-page .cr-hero p { color: #ffffff; font-size: 21px; }
-.cr-page .cr-cta p { color: #ffffff; }
-
-@media (max-width: 480px) {
-  .cr-page p, .cr-page .cr-card li, .cr-page .cr-faq details,
-  .cr-page .cr-hero p { font-size: 17px; }
-}   
 `
 
 export default function Courses({ navigate }: Props) {
@@ -235,21 +204,22 @@ export default function Courses({ navigate }: Props) {
   const course = COURSES[active]
   const pageRef = useRef<HTMLElement>(null)
 
-  /* Scroll animations: replay each time an item comes back into view */
+  /* Scroll animations: play once */
   useEffect(() => {
     const root = pageRef.current
-    if (!root) return
+    if (!root || !('IntersectionObserver' in window)) return
 
-    const observer = 'IntersectionObserver' in window
-      ? new IntersectionObserver(entries => {
-          entries.forEach(({ target, isIntersecting, intersectionRatio }) => {
-            const el = target as HTMLElement
-            if (intersectionRatio >= 0.05) el.dataset.in = 'true'
-            else if (!isIntersecting) delete el.dataset.in
-          })
-        }, { threshold: [0, 0.05] })
-      : null
-    if (!observer) return
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(({ target, isIntersecting }) => {
+          if (!isIntersecting) return
+          const el = target as HTMLElement
+          el.dataset.in = 'true'
+          observer.unobserve(el)
+        })
+      },
+      { threshold: 0.05 }
+    )
 
     const animate = (selector: string, type: string, step = 0.2) => {
       root.querySelectorAll<HTMLElement>(selector).forEach((el, i) => {
@@ -261,7 +231,7 @@ export default function Courses({ navigate }: Props) {
 
     animate('.cr-hero .cr-wrap > *', 'up')
     animate('.cr-tabs button', 'up', 0.15)
-    animate('.cr-head > div > *, .cr-head > button', 'up', 0.15)
+    animate('.cr-head > *', 'up', 0.15)
     animate('.cr-column:first-child .cr-card', 'left', 0.15)
     animate('.cr-column:last-child .cr-card', 'right', 0.15)
     animate('.cr-faq', 'up')
@@ -309,16 +279,13 @@ export default function Courses({ navigate }: Props) {
       <section className="cr-body" data-header-theme="light">
         <div className="cr-wrap" key={course.code}>
           <div className="cr-head">
-            <div>
-              <span className="cr-label">{course.level.toUpperCase()}</span>
-              <h2>{course.code} {course.title}</h2>
-              <p>
-                Duration: <strong>{course.duration}</strong>
-                {' · '}
-                Intake: <strong>{course.intake}</strong>
-              </p>
-            </div>
-            
+            <span className="cr-label">{course.level.toUpperCase()}</span>
+            <h2>{course.code} {course.title}</h2>
+            <p>
+              Duration: <strong>{course.duration}</strong>
+              {' · '}
+              Intake: <strong>{course.intake}</strong>
+            </p>
           </div>
 
           <div className="cr-grid">
@@ -327,9 +294,9 @@ export default function Courses({ navigate }: Props) {
                 {cards.filter(card => card.side === side).map(card => (
                   <article className="cr-card" key={card.heading}>
                     <h3>{card.heading}</h3>
-                   <ul className={card.heading === 'Curriculum Overview' ? 'cr-curriculum-list' : ''}>
-  {card.items.map(item => <li key={item}>{item}</li>)}
-</ul>
+                    <ul className={card.heading === 'Curriculum Overview' ? 'cr-curriculum-list' : ''}>
+                      {card.items.map(item => <li key={item}>{item}</li>)}
+                    </ul>
                   </article>
                 ))}
               </div>

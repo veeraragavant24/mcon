@@ -216,61 +216,28 @@ function Stats() {
     { value: 120, suffix: '+', label: 'Faculty Members' },
   ];
 
-  const [runCount, setRunCount] = useState(0);
-  const statsRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const section = statsRef.current;
-    if (!section) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setRunCount((prev) => prev + 1);
-        }
-      },
-      {
-        threshold: 0.35,
-      }
-    );
-
-    observer.observe(section);
-
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <section
-      ref={statsRef}
-      data-header-theme="dark"
-      className="bg-sapphire-gradient py-14 sm:py-16"
-    >
+    <section data-header-theme="dark" className="bg-sapphire-gradient py-14 sm:py-16">
       <div className="container-x grid grid-cols-2 gap-8 lg:grid-cols-5">
-        {stats.map((s, i) => (
-          <Reveal
-            key={`${s.label}-${runCount}`}
-            variant="up"
-            delay={i * 110}
-            className="text-center"
-          >
-            <p className="font-display text-4xl font-semibold text-gold sm:text-5xl">
-              <CountUp
-                key={`${s.value}-${runCount}`}
-                target={s.value}
-                suffix={s.suffix}
-              />
-            </p>
-
-            <p className="mt-2 text-sm font-semibold uppercase tracking-wider text-white">
-              {s.label}
-            </p>
-          </Reveal>
-        ))}
+       {stats.map((s, i) => (
+  <div
+    key={s.label}
+    className={`text-center ${
+      i === stats.length - 1 ? 'col-span-2 lg:col-span-1' : ''
+    }`}
+  >
+    <p className="font-display text-4xl font-semibold text-gold sm:text-5xl">
+      <CountUp target={s.value} suffix={s.suffix} />
+    </p>
+    <p className="mt-2 text-sm font-semibold uppercase tracking-wider text-white">
+      {s.label}
+    </p>
+  </div>
+))}
       </div>
     </section>
   );
 }
-
 
 
 
@@ -717,7 +684,7 @@ function ResearchInnovation() {
                   {card.highlight}
                 </p>
 
-  <p className="mt-4 text-justify [text-align-last:left] [text-justify:inter-word] text-sm sm:text-base lg:text-lg leading-[1.7] text-black">
+  <p className="mt-4 text-sm sm:text-base lg:text-lg leading-[1.7] text-black">
   {card.description}
 </p>
 
@@ -766,7 +733,7 @@ function ClinicalTraining() {
       <div className="absolute inset-0 -z-20 opacity-[0.12]" aria-hidden>
         <img
           src={campusImage}
-          alt=""
+          alt="campusImage"
           className="h-full w-full object-cover"
           loading="lazy"
         />
@@ -1374,11 +1341,12 @@ export default function Home({ navigate }: HomeProps) {
       <style>{fontStyles}</style>
 
       <Hero />
+      <Stats />
 
       <Introduction navigate={navigate} />
       <NewsEvents />
       <WhyChoose />
-      <Stats />
+      
       
 
       {/* Programme cards navigate to Academic page */}
@@ -1387,11 +1355,11 @@ export default function Home({ navigate }: HomeProps) {
       {/* Department cards navigate to Departments page */}
      
 
-      <ResearchInnovation />
+     
       <ClinicalTraining />
      
 
-      <AdmissionsCTA />
+     
     </main>
   );
 }

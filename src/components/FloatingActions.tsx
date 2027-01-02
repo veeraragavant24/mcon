@@ -27,8 +27,8 @@ export default function FloatingActions({
         shadow-md
       "
     >
-      <div className="mx-auto flex min-h-10 w-full max-w-[1600px] items-center justify-center px-2 sm:justify-end sm:px-5 md:px-8 lg:px-12 xl:px-16">
-        <div className="flex w-full items-center justify-center gap-7 sm:w-auto sm:justify-end sm:gap-4 md:gap-6 lg:gap-8 xl:gap-10">
+<div className="flex min-h-10 w-full items-center justify-center px-2 sm:justify-end sm:pr-3">
+          <div className="flex w-full items-center justify-center gap-7 sm:w-auto sm:justify-end sm:gap-4 md:gap-6 lg:gap-8 xl:gap-10 sm:-translate-x-2 lg:-translate-x-6">
 
           {contactActions.map((a) => (
             <a

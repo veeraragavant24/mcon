@@ -1,7 +1,7 @@
 
 import { GraduationCap, MapPin, Phone, Mail, ArrowRight } from 'lucide-react';
 import { useState } from 'react';
-import Reveal from '@/components/Reveal';
+
 
 type Page =
   | 'home'
@@ -87,7 +87,7 @@ export default function Footer({ navigate }: FooterProps) {
         <div className="grid grid-cols-1 gap-10 py-14 sm:grid-cols-2 sm:py-16 lg:grid-cols-4 lg:gap-8">
 
           {/* BRAND */}
-          <Reveal variant="up" className="flex flex-col gap-4">
+         <div className="flex flex-col gap-4">
             <button
               type="button"
               onClick={() => navigate('home')}
@@ -151,14 +151,11 @@ className="h-full w-full scale-125 object-contain"  />
                 </a>
               ))}
             </div>
-          </Reveal>
+          </div>
 
           {/* NAVIGATE */}
-          <Reveal
-  variant="up"
-  delay={100}
-  className="flex flex-col gap-4 lg:ml-16"
->
+ <div className="flex flex-col gap-4 lg:ml-16">
+
             <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-gold">
               Navigate
             </h3>
@@ -177,14 +174,11 @@ className="h-full w-full scale-125 object-contain"  />
                 </li>
               ))}
             </ul>
-          </Reveal>
+          </div>
 
           {/* PROGRAMMES */}
-          <Reveal
-            variant="up"
-            delay={200}
-            className="flex flex-col gap-4"
-          >
+         <div className="flex flex-col gap-4">
+
             <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-gold">
               Programmes
             </h3>
@@ -203,14 +197,10 @@ className="h-full w-full scale-125 object-contain"  />
                 </li>
               ))}
             </ul>
-          </Reveal>
+          </div>
 
           {/* CONNECT */}
-          <Reveal
-            variant="up"
-            delay={300}
-            className="flex flex-col gap-4"
-          >
+        <div className="flex flex-col gap-4">
             <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-gold">
               Connect
             </h3>
@@ -274,41 +264,8 @@ className="h-full w-full scale-125 object-contain"  />
               </div>
             </div>
 
-            {/* Newsletter */}
-            <div className="pt-2">
-              <p className="mb-3 text-sm text-lavender/75">
-                Stay updated with news & admissions.
-              </p>
-
-              {subscribed ? (
-                <p className="text-sm font-semibold text-gold">
-                  ✓ Subscribed successfully!
-                </p>
-              ) : (
-                <form
-                  onSubmit={handleSubscribe}
-                  className="flex overflow-hidden rounded-full border border-white/15 bg-white/5 focus-within:border-gold/60"
-                >
-                  <input
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="Your email"
-                    aria-label="Your email address"
-                    required
-                    className="min-w-0 flex-1 bg-transparent px-4 py-2.5 text-sm text-white outline-none placeholder:text-lavender/40"
-                  />
-
-                  <button
-                    type="submit"
-                    className="shrink-0 bg-gold px-4 py-2.5 text-sm font-semibold text-navy-deep transition-colors hover:bg-[#F0DDAA]"
-                  >
-                    Subscribe
-                  </button>
-                </form>
-              )}
-            </div>
-          </Reveal>
+           
+          </div>
         </div>
 
         {/* BOTTOM BAR */}
@@ -338,22 +295,20 @@ className="h-full w-full scale-125 object-contain"  />
           </div>
         </div>
       </div>
+             <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap');
+
+        .site-footer,
+        .site-footer * {
+          font-family: 'Cormorant Garamond', serif;
+          font-variant-numeric: lining-nums;
+        }
+
+        /* Larger sizes, because this font looks small */
+        .site-footer .text-sm { font-size: 18px; font-weight: 500; }
+        .site-footer .text-xs { font-size: 15px; font-weight: 600; }
+        .site-footer .text-xl { font-size: 24px; font-weight: 600; }
+      `}</style>
     </footer>
   );
 }
-<style>{`
-  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&display=swap');
-
-  .site-footer,
-  .site-footer h3, .site-footer p, .site-footer a,
-  .site-footer button, .site-footer input,
-  .site-footer span, .site-footer .font-display {
-    font-family: 'Cormorant Garamond', serif;
-    font-variant-numeric: lining-nums;
-  }
-
-  /* Larger sizes, because this font looks small */
-  .site-footer .text-sm { font-size: 18px; font-weight: 600; }
-  .site-footer .text-xs { font-size: 15px; font-weight: 700; }
-  .site-footer .text-xl { font-size: 25px; }
-`}</style>

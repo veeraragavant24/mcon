@@ -245,7 +245,7 @@ function NewsEvents() {
   return (
     <section
       id="news-events"
-      className="relative overflow-hidden bg-[#F5F7FC] py-16 sm:py-20"
+      className="relative overflow-hidden bg-[#FFF0DB] py-16 sm:py-20"
     >
       <style>{`
         @keyframes newsEventsMarquee {
@@ -497,29 +497,29 @@ function NewsEvents() {
                             </span>
                           </div>
 
-                          <div className="flex min-h-[210px] flex-col p-5">
-                            <p className="mb-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#0D4CC0]">
-                              {item.category}
-                            </p>
+                          <div className="flex min-h-[125px] flex-col px-3 py-2.5">
+  <p className="mb-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#0D4CC0]">
+    {item.category}
+  </p>
 
-                            <h4 className="font-serif text-xl font-bold leading-snug text-[#071A36] transition-colors group-hover:text-[#0D4CC0]">
-                              {item.title}
-                            </h4>
+  <h4 className="line-clamp-2 font-serif text-base font-bold leading-snug text-[#071A36] transition-colors group-hover:text-[#0D4CC0]">
+    {item.title}
+  </h4>
 
-                            <p className="mt-2 line-clamp-2 text-sm leading-6 text-slate-600">
-                              {item.description}
-                            </p>
+  <p className="mt-1 line-clamp-2 text-xs leading-5 text-slate-600">
+    {item.description}
+  </p>
 
-                            <button
-                              type="button"
-                              tabIndex={copy === 1 ? -1 : 0}
-                              onClick={() => setSelectedItem(item)}
-                              className="mt-auto inline-flex w-fit items-center gap-2 pt-4 text-sm font-bold text-[#0D4CC0] transition-all hover:gap-3"
-                            >
-                              Read More
-                              <ArrowRight size={16} />
-                            </button>
-                          </div>
+  <button
+    type="button"
+    tabIndex={copy === 1 ? -1 : 0}
+    onClick={() => setSelectedItem(item)}
+    className="mt-auto inline-flex w-fit items-center gap-2 pt-2 text-xs font-bold text-[#0D4CC0] transition-all hover:gap-3"
+  >
+    Read More
+    <ArrowRight size={14} />
+  </button>
+</div>
                         </article>
                       ))
                     )}
